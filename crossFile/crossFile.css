@@ -1,0 +1,313 @@
+/* Global Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Montserrat', 'Helvetica Neue', sans-serif;
+    transition: all 0.3s ease-in-out;
+}
+
+body {
+    position: relative;
+    background-color: #f8f1dc;
+    color: #333;
+    scroll-behavior: smooth;
+    width: 100%;
+    height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+body {
+    overflow-y: visible;
+}
+
+/* Custom Properties */
+:root {
+    --bliss-gold: #ffd700;
+    --bliss-dark-gold: #d4af37;
+    --bliss-cream: #f8f1dc;
+    --bliss-dark-blue: #161b40;
+    --bliss-navy: #0a1335;
+    --bliss-medium-blue: #273469;
+    --bliss-light-blue: #4c6085;
+    --bliss-white: #ffffff;
+    --bliss-cedar: #a05728;
+    --bliss-deep-cedar: #6a3805;
+    --bliss-shadow: rgba(0, 0, 0, 0.15);
+    --bliss-gradient: linear-gradient(135deg, var(--bliss-navy) 0%, var(--bliss-medium-blue) 100%);
+    --bliss-glow: 0 0 15px rgba(255, 215, 0, 0.6);
+}
+
+/* Text Selection Color */
+::selection {
+    background-color: var(--bliss-gold);
+    color: var(--bliss-navy);
+}
+
+/* Utility Classes */
+.container {
+    position: relative;
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.section {
+    padding: 80px 0;
+    position: relative;
+    height: max-content;
+}
+
+.section-title {
+    font-size: 3rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    position: relative;
+    display: inline-block;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 0;
+    width: 80px;
+    height: 4px;
+    background-color: var(--bliss-gold);
+    border-radius: 10px;
+    transform: scaleX(0.3);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+}
+
+.section-title:hover::after {
+    transform: scaleX(1);
+}
+
+.section-subtitle {
+    font-size: 1.2rem;
+    font-weight: 400;
+    margin-bottom: 40px;
+    color: var(--bliss-light-blue);
+    opacity: 0.9;
+}
+
+/* Navigation Bar */
+.bliss-navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    padding: 20px 0;
+    background-color: rgba(10, 19, 53, 0.9);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255, 215, 0, 0.1);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+    transition: padding 0.5s ease, background-color 0.5s ease;
+}
+
+.bliss-navbar.scrolled {
+    padding: 15px 0;
+    background-color: rgb(23, 38, 94, 0.95);
+}
+
+.bliss-navbar-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.bliss-logo {
+    position: relative;
+    color: var(--bliss-gold);
+    font-size: 2.5rem;
+    font-weight: 700;
+    text-decoration: none;
+    letter-spacing: 1px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+    transform: translateY(0);
+    transition: transform 0.3s ease-in-out;
+}
+
+.bliss-logo::before {
+    content: '';
+    position: absolute;
+    top: -10px;
+    left: -15px;
+    width: 30px;
+    height: 30px;
+    background: radial-gradient(circle, rgba(255, 215, 0, 0.5) 0%, rgba(255, 215, 0, 0) 70%);
+    opacity: 0;
+    transition: opacity 0.3s ease-in-out;
+}
+
+.bliss-logo:hover {
+    transform: translateY(-2px);
+    text-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+}
+
+.bliss-logo:hover::before {
+    opacity: 1;
+}
+
+.bliss-nav-links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.bliss-nav-link {
+    position: relative;
+    color: var(--bliss-white);
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: 500;
+    padding: 5px 0;
+    transition: color 0.3s ease;
+}
+
+.bliss-nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: var(--bliss-gold);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.3s ease-in-out;
+}
+
+.bliss-nav-link:hover {
+    color: var(--bliss-gold);
+}
+
+.bliss-nav-link:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+}
+
+.bliss-book-btn {
+    display: inline-block;
+    background-color: var(--bliss-gold);
+    color: var(--bliss-navy);
+    padding: 12px 24px;
+    border-radius: 30px;
+    font-weight: 600;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.bliss-book-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(255, 255, 255, 0.2);
+    transform: translateX(-100%) skewX(-30deg);
+    transition: transform 0.5s ease;
+    z-index: -1;
+}
+
+.bliss-book-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+}
+
+.bliss-book-btn:hover::before {
+    transform: translateX(0) skewX(-30deg);
+}
+
+.bliss-social-icon {
+    color: var(--bliss-white);
+    font-size: 1.2rem;
+    margin-left: 15px;
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.bliss-social-icon:hover {
+    color: var(--bliss-gold);
+    transform: scale(1.2);
+}
+
+@media screen and (max-width: 992px) {
+    .bliss-navbar-container {
+        padding: 0 20px;
+    }
+
+    .bliss-nav-links {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 70%;
+        height: 100vh;
+        background-color: var(--bliss-navy);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 30px;
+        transition: right 0.5s ease;
+        z-index: 999;
+    }
+
+    .bliss-nav-links.active {
+        right: 0;
+    }
+
+    .bliss-mobile-menu {
+        display: block;
+        z-index: 1000;
+    }
+
+    .bliss-hamburger {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        width: 30px;
+        height: 20px;
+        cursor: pointer;
+    }
+
+    .bliss-hamburger span {
+        width: 100%;
+        height: 2px;
+        background-color: var(--bliss-white);
+        transition: all 0.3s ease;
+    }
+
+    .bliss-hamburger.active span:nth-child(1) {
+        transform: translateY(9px) rotate(45deg);
+    }
+
+    .bliss-hamburger.active span:nth-child(2) {
+        opacity: 0;
+    }
+
+    .bliss-hamburger.active span:nth-child(3) {
+        transform: translateY(-9px) rotate(-45deg);
+    }
+}
+
+@media screen and (max-width: 576px) {
+    .bliss-nav-links {
+        width: 85%;
+    }
+}
+
+/* Mobile Menu Styles */
+.bliss-mobile-menu {
+    display: none;
+}

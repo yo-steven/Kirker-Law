@@ -1,0 +1,4634 @@
+/* Hero Section */
+.bliss-hero-section {
+    position: relative;
+    height: 100vh;
+    min-height: 700px;
+    background: var(--bliss-gradient);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.bliss-hero-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('img/heroBG.webp');
+    background-size: cover;
+    background-position: center;
+    filter: brightness(0.4) saturate(1.2);
+    z-index: 0;
+}
+
+.bliss-hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        to bottom,
+        rgba(10, 19, 53, 0.9) 0%,
+        rgba(10, 19, 53, 0.7) 100%
+    );
+    z-index: 1;
+}
+
+.bliss-hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    max-width: 900px;
+    padding: 0 20px;
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeUp 1s ease forwards 0.5s;
+}
+
+@keyframes fadeUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.bliss-hero-particles {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.bliss-particle {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background-color: var(--bliss-gold);
+    border-radius: 50%;
+    opacity: 0.4;
+    pointer-events: none;
+}
+
+.bliss-hero-subtitle {
+    font-size: 1.2rem;
+    color: var(--bliss-gold);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    position: relative;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeUp 1s ease forwards 0.7s;
+}
+
+.bliss-hero-title {
+    font-size: 4.5rem;
+    font-weight: 700;
+    color: var(--bliss-white);
+    line-height: 1.2;
+    margin-bottom: 30px;
+    position: relative;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeUp 1s ease forwards 0.9s;
+}
+
+.bliss-hero-description {
+    font-size: 1.2rem;
+    color: var(--bliss-cream);
+    margin-bottom: 40px;
+    position: relative;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeUp 1s ease forwards 1.1s;
+}
+
+.bliss-hero-cta {
+    display: inline-block;
+    background-color: var(--bliss-gold);
+    color: var(--bliss-navy);
+    padding: 16px 32px;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-decoration: none;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeUp 1s ease forwards 1.3s;
+}
+
+.bliss-hero-cta::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        to right,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.2) 50%,
+        rgba(255, 255, 255, 0) 100%
+    );
+    transform: translateX(-100%);
+    transition: transform 0.6s ease;
+}
+
+.bliss-hero-cta:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+}
+
+.bliss-hero-cta:hover::before {
+    transform: translateX(100%);
+}
+
+.bliss-hero-scroll {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 2;
+    animation: fadeIn 2s ease forwards 1.5s;
+    opacity: 0;
+}
+
+@keyframes fadeIn {
+    to {
+        opacity: 1;
+    }
+}
+
+.bliss-scroll-text {
+    color: var(--bliss-white);
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+}
+
+.bliss-scroll-icon {
+    width: 30px;
+    height: 50px;
+    border: 2px solid var(--bliss-white);
+    border-radius: 25px;
+    display: flex;
+    justify-content: center;
+    position: relative;
+}
+
+.bliss-scroll-dot {
+    width: 6px;
+    height: 6px;
+    background-color: var(--bliss-white);
+    border-radius: 50%;
+    position: absolute;
+    top: 10px;
+    animation: scrollDown 2s infinite;
+}
+
+@keyframes scrollDown {
+    0% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(30px);
+        opacity: 0;
+    }
+}
+
+/* About Section */
+.bliss-about-section {
+    background-color: var(--bliss-cream);
+    position: relative;
+    overflow: hidden;
+}
+
+.bliss-about-pattern {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 40%;
+    height: 100%;
+    background-image: 
+        radial-gradient(circle at 70% 30%, rgba(212, 175, 55, 0.4) 0%, rgba(212, 175, 55, 0) 70%),
+        radial-gradient(circle at 30% 70%, rgba(212, 175, 55, 0.2) 0%, rgba(212, 175, 55, 0) 60%);
+    opacity: 0.7;
+    z-index: 0;
+}
+
+.bliss-about-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    z-index: 1;
+}
+
+.bliss-about-content {
+    flex: 1;
+    max-width: 60%;
+    padding-right: 50px;
+}
+
+.bliss-about-tagline {
+    font-size: 1rem;
+    text-transform: uppercase;
+    color: var(--bliss-medium-blue);
+    letter-spacing: 1.5px;
+    margin-bottom: 20px;
+    position: relative;
+    display: inline-block;
+}
+
+.bliss-about-tagline::before {
+    content: '';
+    position: absolute;
+    left: -20px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 10px;
+    height: 2px;
+    background-color: var(--bliss-gold);
+}
+
+.bliss-about-title {
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--bliss-navy);
+    margin-bottom: 30px;
+    line-height: 1.2;
+    position: relative;
+}
+
+.bliss-about-title::after {
+    content: '';
+    position: absolute;
+    bottom: -15px;
+    left: 0;
+    width: 80px;
+    height: 3px;
+    background-color: var(--bliss-gold);
+    border-radius: 2px;
+}
+
+.bliss-about-description {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: var(--bliss-light-blue);
+    margin-bottom: 30px;
+}
+
+.bliss-about-cta {
+    display: inline-block;
+    background-color: var(--bliss-navy);
+    color: var(--bliss-white);
+    padding: 14px 30px;
+    border-radius: 30px;
+    font-weight: 600;
+    text-decoration: none;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+    transition: all 0.3s ease;
+}
+
+.bliss-about-cta::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to right, var(--bliss-navy), var(--bliss-medium-blue));
+    z-index: -1;
+    transition: transform 0.5s ease;
+}
+
+.bliss-about-cta::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to right, var(--bliss-gold), var(--bliss-dark-gold));
+    z-index: -2;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.5s ease;
+}
+
+.bliss-about-cta:hover {
+    color: var(--bliss-navy);
+}
+
+.bliss-about-cta:hover::before {
+    transform: translateX(100%);
+}
+
+.bliss-about-cta:hover::after {
+    transform: scaleX(1);
+}
+
+.bliss-about-image-container {
+    flex: 1;
+    max-width: 40%;
+    position: relative;
+}
+
+.bliss-about-image {
+    width: 100%;
+    height: auto;
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+    transform: perspective(1000px) rotateY(-5deg);
+    transition: transform 0.5s ease;
+}
+
+.bliss-about-image:hover {
+    transform: perspective(1000px) rotateY(0);
+}
+
+.bliss-about-image-decoration {
+    position: absolute;
+    width: 150px;
+    height: 150px;
+    border: 3px solid var(--bliss-gold);
+    border-radius: 20px;
+    bottom: -30px;
+    left: -30px;
+    z-index: -1;
+    opacity: 0.5;
+    transform: rotate(-5deg);
+    transition: transform 0.5s ease, opacity 0.5s ease;
+}
+
+.bliss-about-image-container:hover .bliss-about-image-decoration {
+    transform: rotate(0);
+    opacity: 0.7;
+}
+
+/* Features Section Styles */
+.bliss-features-section {
+    background-color: var(--bliss-white);
+    position: relative;
+    overflow: hidden;
+}
+
+.bliss-features-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        linear-gradient(135deg, rgba(10, 19, 53, 0.03) 0%, rgba(10, 19, 53, 0) 70%),
+        linear-gradient(225deg, rgba(10, 19, 53, 0.02) 0%, rgba(10, 19, 53, 0) 80%);
+    z-index: 0;
+}
+
+.bliss-features-header {
+    text-align: center;
+    margin-bottom: 60px;
+    position: relative;
+    z-index: 1;
+}
+
+.bliss-features-tagline {
+    font-size: 1rem;
+    text-transform: uppercase;
+    color: var(--bliss-medium-blue);
+    letter-spacing: 1.5px;
+    margin-bottom: 15px;
+}
+
+.bliss-features-title {
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--bliss-navy);
+    margin-bottom: 20px;
+    position: relative;
+    display: inline-block;
+}
+
+.bliss-features-title::after {
+    content: '';
+    position: absolute;
+    bottom: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 3px;
+    background-color: var(--bliss-gold);
+    border-radius: 2px;
+}
+
+.bliss-features-description {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: var(--bliss-light-blue);
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.bliss-features-grid {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 30px;
+    position: relative;
+    z-index: 1;
+}
+
+.bliss-feature-card {
+    flex: 1;
+    min-width: 250px;
+    background-color: var(--bliss-white);
+    border-radius: 15px;
+    padding: 40px 30px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.bliss-feature-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom right, rgba(212, 175, 55, 0.07), rgba(10, 19, 53, 0.05));
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.bliss-feature-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+}
+
+.bliss-feature-card:hover::before {
+    opacity: 1;
+}
+
+.bliss-feature-icon {
+    font-size: 2.5rem;
+    color: var(--bliss-gold);
+    margin-bottom: 20px;
+    display: inline-block;
+    position: relative;
+}
+
+.bliss-feature-icon::after {
+    content: '';
+    position: absolute;
+    top: -10px;
+    left: -10px;
+    width: 40px;
+    height: 40px;
+    background: radial-gradient(circle, rgba(212, 175, 55, 0.2) 0%, rgba(212, 175, 55, 0) 70%);
+    border-radius: 50%;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.bliss-feature-card:hover .bliss-feature-icon::after {
+    opacity: 1;
+}
+
+.bliss-feature-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--bliss-navy);
+    margin-bottom: 15px;
+}
+
+.bliss-feature-description {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--bliss-light-blue);
+}
+
+.bliss-feature-more {
+    display: inline-block;
+    margin-top: 20px;
+    color: var(--bliss-medium-blue);
+    font-weight: 600;
+    text-decoration: none;
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+.bliss-feature-more::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background-color: var(--bliss-gold);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.3s ease;
+}
+
+.bliss-feature-more:hover {
+    color: var(--bliss-gold);
+}
+
+.bliss-feature-more:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+}
+
+.bliss-feature-decoration {
+    position: absolute;
+    bottom: -30px;
+    right: -30px;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(212, 175, 55, 0.1) 0%, rgba(212, 175, 55, 0) 70%);
+    pointer-events: none;
+}
+
+
+/* Experience Section Styles */
+.bliss-experience-section {
+    background-color: var(--bliss-white);
+    position: relative;
+    overflow: hidden;
+    padding: 100px 0;
+    height: 100%;
+}
+
+.bliss-experience-header {
+    text-align: left;
+    margin-bottom: 60px;
+    position: relative;
+}
+
+.bliss-experience-tagline {
+    font-size: 1.1rem;
+    font-style: italic;
+    color: var(--bliss-light-blue);
+    margin-bottom: 15px;
+    display: block;
+}
+
+.bliss-experience-title {
+    font-size: 3.2rem;
+    font-weight: 700;
+    color: var(--bliss-navy);
+    line-height: 1.2;
+    margin-bottom: 30px;
+    position: relative;
+    max-width: 80%;
+}
+
+.bliss-experience-title::after {
+    content: '';
+    position: absolute;
+    bottom: -15px;
+    left: 0;
+    width: 80px;
+    height: 3px;
+    background-color: var(--bliss-gold);
+    border-radius: 2px;
+}
+
+.bliss-experience-container {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    width: 100%;
+    height: 100%;
+    gap: 60px;
+}
+
+.bliss-experience-content {
+    position: sticky;
+    top: 20%;
+    height: fit-content;
+    z-index: 10;
+    flex: 1 1 0%;
+    max-width: 45%;
+}
+
+.bliss-experience-description {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: var(--bliss-light-blue);
+    margin-bottom: 20px;
+}
+
+.bliss-experience-highlight {
+    position: relative;
+    color: var(--bliss-navy);
+    font-weight: 600;
+    display: inline-block;
+}
+
+.bliss-experience-highlight::after {
+    content: '';
+    position: absolute;
+    bottom: 2px;
+    left: 0;
+    width: 100%;
+    height: 6px;
+    background-color: rgba(212, 175, 55, 0.3);
+    z-index: -1;
+    transform: skewX(-5deg);
+}
+
+.bliss-experience-cta {
+    display: inline-block;
+    background-color: var(--bliss-gold);
+    color: var(--bliss-navy);
+    padding: 15px 30px;
+    border-radius: 50px;
+    font-weight: 600;
+    text-decoration: none;
+    margin-top: 20px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.bliss-experience-cta::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.3) 50%,
+        rgba(255, 255, 255, 0) 100%
+    );
+    transition: left 0.7s ease;
+}
+
+.bliss-experience-cta:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.bliss-experience-cta:hover::before {
+    left: 100%;
+}
+
+.bliss-experience-gallery {
+    flex: 1;
+    max-width: 55%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    position: relative;
+}
+
+.bliss-gallery-item {
+    position: relative;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+    transition: transform 0.5s ease, box-shadow 0.5s ease;
+}
+
+.bliss-gallery-item-large {
+    flex: 0 0 100%;
+    margin-bottom: 20px;
+}
+
+.bliss-gallery-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.bliss-gallery-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 20px;
+    background: linear-gradient(
+        to top,
+        rgba(10, 19, 53, 0.8) 0%,
+        rgba(10, 19, 53, 0) 100%
+    );
+    color: var(--bliss-white);
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.bliss-gallery-icon {
+    font-size: 1.5rem;
+    color: var(--bliss-gold);
+    margin-bottom: 10px;
+    display: block;
+}
+
+.bliss-gallery-text {
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+.bliss-gallery-item:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+}
+
+.bliss-gallery-item:hover .bliss-gallery-image {
+    transform: scale(1.05);
+}
+
+.bliss-gallery-item:hover .bliss-gallery-overlay {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Floating Animation for Decoration Elements */
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-15px);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 0.5;
+    }
+    50% {
+        transform: scale(1.05);
+        opacity: 0.7;
+    }
+}
+
+/* Additional Animations */
+@keyframes shimmer {
+    0% {
+        background-position: -100% 0;
+    }
+    100% {
+        background-position: 100% 0;
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes scaleIn {
+    from {
+        transform: scale(0.9);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes borderPulse {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.5);
+    }
+    50% {
+        box-shadow: 0 0 0 10px rgba(212, 175, 55, 0);
+    }
+}
+
+/* Apply animations to elements */
+.bliss-about-image-decoration {
+    animation: pulse 5s infinite ease-in-out;
+}
+
+.bliss-feature-decoration {
+    animation: pulse 6s infinite ease-in-out;
+}
+
+/* Media Queries */
+@media screen and (max-width: 1200px) {
+    .bliss-hero-title {
+        font-size: 3.5rem;
+    }
+
+    .bliss-about-container,
+    .bliss-experience-container {
+        flex-direction: column;
+    }
+
+    .bliss-about-content,
+    .bliss-about-image-container,
+    .bliss-experience-content,
+    .bliss-experience-gallery {
+        max-width: 100%;
+    }
+
+    .bliss-about-content {
+        padding-right: 0;
+        margin-bottom: 50px;
+    }
+
+    .bliss-experience-title {
+        max-width: 100%;
+    }
+}
+
+@media screen and (max-width: 992px) {
+    .bliss-hero-title {
+        font-size: 3rem;
+    }
+
+    .bliss-hero-subtitle {
+        font-size: 1rem;
+    }
+
+    .bliss-gallery-item-large,
+    .bliss-gallery-item {
+        flex: 0 0 100%;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .section {
+        padding: 60px 0;
+    }
+
+    .bliss-hero-section {
+        min-height: 600px;
+    }
+
+    .bliss-hero-title {
+        font-size: 2.5rem;
+    }
+
+    .bliss-hero-description {
+        font-size: 1rem;
+    }
+
+    .bliss-hero-cta {
+        padding: 12px 24px;
+        font-size: 0.9rem;
+    }
+
+    .bliss-about-title,
+    .bliss-experience-title,
+    .bliss-features-title {
+        font-size: 2.2rem;
+    }
+
+    .bliss-about-description,
+    .bliss-experience-description,
+    .bliss-features-description {
+        font-size: 1rem;
+    }
+
+    .bliss-features-grid {
+        flex-direction: column;
+    }
+}
+
+@media screen and (max-width: 576px) {
+    .bliss-hero-title {
+        font-size: 2rem;
+    }
+
+    .bliss-hero-subtitle {
+        font-size: 0.9rem;
+    }
+
+    .bliss-about-title,
+    .bliss-experience-title,
+    .bliss-features-title {
+        font-size: 1.8rem;
+    }
+}
+
+.bliss-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    z-index: 998;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+
+.bliss-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+
+/* Cedar Sauna and Cold Plunge Section */
+.bliss-sauna-plunge-section {
+    position: relative;
+    background-color: var(--bliss-cream);
+    padding: 120px 0 150px;
+    height: max-content;
+    overflow: hidden;
+}
+
+.bliss-sauna-plunge-container {
+    position: relative;
+    z-index: 5;
+}
+
+/* Unique decorative elements */
+.bliss-sauna-plunge-decorative-steam {
+    position: absolute;
+    top: -50px;
+    right: 5%;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, 0.7) 70%);
+    opacity: 0.6;
+    border-radius: 50%;
+    filter: blur(20px);
+    animation: bliss_steam_float_sauna 15s infinite ease-in-out;
+}
+
+.bliss-sauna-plunge-cedar-pattern {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M54.627,2.269c-0.062,-0.062 -0.144,-0.097 -0.231,-0.097c-0.087,0 -0.169,0.035 -0.231,0.097l-3.126,3.126c-0.128,0.128 -0.128,0.334 0,0.462c0.062,0.062 0.144,0.097 0.231,0.097c0.087,0 0.169,-0.035 0.231,-0.097l3.126,-3.126c0.128,-0.128 0.128,-0.334 0,-0.462Zm-7.254,7.254c-0.062,-0.062 -0.144,-0.097 -0.231,-0.097c-0.087,0 -0.169,0.035 -0.231,0.097l-3.126,3.126c-0.128,0.128 -0.128,0.334 0,0.462c0.062,0.062 0.144,0.097 0.231,0.097c0.087,0 0.169,-0.035 0.231,-0.097l3.126,-3.126c0.128,-0.128 0.128,-0.334 0,-0.462Zm-7.254,7.254c-0.062,-0.062 -0.144,-0.097 -0.231,-0.097c-0.087,0 -0.169,0.035 -0.231,0.097l-3.126,3.126c-0.128,0.128 -0.128,0.334 0,0.462c0.062,0.062 0.144,0.097 0.231,0.097c0.087,0 0.169,-0.035 0.231,-0.097l3.126,-3.126c0.128,-0.128 0.128,-0.334 0,-0.462Zm-40.119,-14.508c-0.062,-0.062 -0.144,-0.097 -0.231,-0.097c-0.087,0 -0.169,0.035 -0.231,0.097l-3.126,3.126c-0.128,0.128 -0.128,0.334 0,0.462c0.062,0.062 0.144,0.097 0.231,0.097c0.087,0 0.169,-0.035 0.231,-0.097l3.126,-3.126c0.128,-0.128 0.128,-0.334 0,-0.462Zm7.254,7.254c-0.062,-0.062 -0.144,-0.097 -0.231,-0.097c-0.087,0 -0.169,0.035 -0.231,0.097l-3.126,3.126c-0.128,0.128 -0.128,0.334 0,0.462c0.062,0.062 0.144,0.097 0.231,0.097c0.087,0 0.169,-0.035 0.231,-0.097l3.126,-3.126c0.128,-0.128 0.128,-0.334 0,-0.462Zm7.254,7.254c-0.062,-0.062 -0.144,-0.097 -0.231,-0.097c-0.087,0 -0.169,0.035 -0.231,0.097l-3.126,3.126c-0.128,0.128 -0.128,0.334 0,0.462c0.062,0.062 0.144,0.097 0.231,0.097c0.087,0 0.169,-0.035 0.231,-0.097l3.126,-3.126c0.128,-0.128 0.128,-0.334 0,-0.462Z' fill='%23a05728' fill-opacity='0.55'/%3E%3C/svg%3E");
+    opacity: 0.8;
+    pointer-events: none;
+}
+
+/* Section Header with unique styling */
+.bliss-sauna-plunge-header {
+    text-align: center;
+    margin-bottom: 80px;
+    position: relative;
+}
+
+.bliss-sauna-plunge-experience-text {
+    font-family: 'Montserrat', sans-serif;
+    display: inline-block;
+    color: #6a3805;
+    font-size: 1.2rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+    position: relative;
+}
+
+.bliss-sauna-plunge-experience-text::before,
+.bliss-sauna-plunge-experience-text::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: 30px;
+    height: 1px;
+    background-color: rgba(106, 56, 5, 0.3);
+}
+
+.bliss-sauna-plunge-experience-text::before {
+    left: -40px;
+}
+
+.bliss-sauna-plunge-experience-text::after {
+    right: -40px;
+}
+
+.bliss-sauna-plunge-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 3.6rem;
+    font-weight: 800;
+    color: #161b40;
+    margin-bottom: 30px;
+    position: relative;
+    display: inline-block;
+}
+
+.bliss-sauna-plunge-title-highlight {
+    position: relative;
+    display: inline-block;
+}
+
+.bliss-sauna-plunge-title-highlight::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 5px;
+    width: 100%;
+    height: 12px;
+    background-color: rgba(255, 215, 0, 0.3);
+    z-index: -1;
+    transform: skewX(-5deg);
+}
+
+.bliss-sauna-plunge-description {
+    max-width: 800px;
+    margin: 0 auto;
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: #4c6085;
+}
+
+/* Features Grid - Uniquely styled with interactive elements */
+.bliss-sauna-plunge-features {
+    display: flex;
+    justify-content: space-between;
+    margin: 60px 0;
+    position: relative;
+}
+
+.bliss-sauna-plunge-feature-card {
+    flex: 1;
+    position: relative;
+    background-color: rgba(255, 255, 255, 0.8);
+    border-radius: 20px;
+    padding: 40px 30px;
+    margin: 0 15px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+    backdrop-filter: blur(10px);
+    transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+                box-shadow 0.5s ease;
+}
+
+.bliss-sauna-plunge-feature-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 8px;
+    background: linear-gradient(90deg, #d4af37, #ffd700);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.5s ease;
+}
+
+.bliss-sauna-plunge-feature-card:hover {
+    transform: translateY(-15px) scale(1.03);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.12);
+}
+
+.bliss-sauna-plunge-feature-card:hover::before {
+    transform: scaleX(1);
+}
+
+.bliss-sauna-plunge-feature-check {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background-color: rgba(255, 215, 0, 0.2);
+    border-radius: 50%;
+    margin-bottom: 25px;
+    position: relative;
+    transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.bliss-sauna-plunge-feature-check i {
+    color: #d4af37;
+    font-size: 1.2rem;
+    transition: color 0.3s ease;
+}
+
+.bliss-sauna-plunge-feature-card:hover .bliss-sauna-plunge-feature-check {
+    transform: scale(1.1) rotate(360deg);
+    background-color: rgba(255, 215, 0, 0.5);
+}
+
+.bliss-sauna-plunge-feature-title {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #161b40;
+    margin-bottom: 15px;
+    position: relative;
+    display: inline-block;
+}
+
+.bliss-sauna-plunge-feature-title::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: #d4af37;
+    transition: width 0.5s ease;
+}
+
+.bliss-sauna-plunge-feature-card:hover .bliss-sauna-plunge-feature-title::after {
+    width: 70%;
+}
+
+.bliss-sauna-plunge-feature-description {
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: #4c6085;
+    margin-bottom: 0;
+}
+
+/* Unique ripple effect on hover */
+.bliss-sauna-plunge-feature-ripple {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 20px;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.bliss-sauna-plunge-feature-card:hover .bliss-sauna-plunge-feature-ripple::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    width: 200%;
+    height: 200%;
+    border-radius: 50%;
+    background-color: rgba(255, 215, 0, 0.05);
+    animation: bliss_feature_ripple_sauna 1.5s cubic-bezier(0.19, 1, 0.22, 1) forwards;
+}
+
+/* Custom Learn More Button */
+.bliss-sauna-plunge-learn-more-container {
+    display: flex;
+    justify-content: center;
+    margin-top: 50px;
+}
+
+.bliss-sauna-plunge-learn-more {
+    position: relative;
+    display: inline-block;
+    padding: 16px 35px;
+    background-color: #ffd700;
+    color: #161b40;
+    font-size: 1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    border-radius: 50px;
+    overflow: hidden;
+    text-decoration: none;
+    z-index: 1;
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+                box-shadow 0.4s ease,
+                color 0.4s ease;
+    box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+}
+
+.bliss-sauna-plunge-learn-more::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+    background-color: #161b40;
+    z-index: -1;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 1.6s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.bliss-sauna-plunge-learn-more:hover {
+    color: #ffd700;
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(212, 175, 55, 0.4);
+}
+
+.bliss-sauna-plunge-learn-more:hover::before {
+    transform: scaleX(1);
+    transform-origin: left;
+}
+
+.bliss-sauna-plunge-learn-more-icon {
+    margin-left: 10px;
+    transition: transform 0.3s ease;
+}
+
+.bliss-sauna-plunge-learn-more:hover .bliss-sauna-plunge-learn-more-icon {
+    transform: translateX(5px);
+}
+
+/* Custom 3D Feature Card Tilt Effect */
+.bliss-sauna-plunge-feature-tilt-layer {
+    transform-style: preserve-3d;
+    transform: perspective(1000px);
+    transition: none;
+}
+
+.bliss-sauna-plunge-feature-tilt-content {
+    transform: translateZ(30px);
+    transition: transform 0.5s ease;
+}
+
+.bliss-sauna-plunge-feature-shadow {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 20px;
+    background: linear-gradient(135deg, 
+                rgba(0, 0, 0, 0.1) 0%, 
+                rgba(0, 0, 0, 0) 50%);
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    z-index: -2;
+}
+
+.bliss-sauna-plunge-feature-card:hover .bliss-sauna-plunge-feature-shadow {
+    opacity: 1;
+}
+
+/* Custom Feature Highlight Spots */
+.bliss-sauna-plunge-feature-highlight {
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: radial-gradient(circle, 
+                rgba(255, 215, 0, 0.3) 0%, 
+                rgba(255, 215, 0, 0) 70%);
+    filter: blur(15px);
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    z-index: -1;
+}
+
+.bliss-sauna-plunge-feature-highlight-top {
+    top: -20px;
+    right: -20px;
+}
+
+.bliss-sauna-plunge-feature-highlight-bottom {
+    bottom: -20px;
+    left: -20px;
+}
+
+.bliss-sauna-plunge-feature-card:hover .bliss-sauna-plunge-feature-highlight {
+    opacity: 1;
+}
+
+/* Unique custom animations for this section */
+@keyframes bliss_steam_float_sauna {
+    0%, 100% {
+        transform: translateY(0) scale(1);
+        opacity: 0.6;
+    }
+    50% {
+        transform: translateY(-30px) scale(1.1);
+        opacity: 1;
+    }
+}
+
+@keyframes bliss_feature_ripple_sauna {
+    to {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 0;
+    }
+}
+
+/* Unique mouse-following interaction for feature cards */
+.bliss-sauna-plunge-feature-mouse-interaction {
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: radial-gradient(circle, 
+                rgba(255, 215, 0, 0.2) 0%, 
+                rgba(255, 215, 0, 0) 70%);
+    filter: blur(10px);
+    pointer-events: none;
+    opacity: 0;
+    z-index: 10;
+    transition: opacity 0.3s ease;
+}
+
+/* Feature Card Icons with Unique Animation Effects */
+.bliss-sauna-plunge-feature-icon-cedar {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    width: 50px;
+    height: 50px;
+    opacity: 0.1;
+    transition: transform 0.5s ease, opacity 0.5s ease;
+}
+
+.bliss-sauna-plunge-feature-icon-cedar svg {
+    width: 100%;
+    height: 100%;
+    fill: #a05728;
+}
+
+.bliss-sauna-plunge-feature-card:hover .bliss-sauna-plunge-feature-icon-cedar {
+    transform: rotate(15deg) scale(1.2);
+    opacity: 0.2;
+}
+
+.bliss-sauna-plunge-feature-icon-plunge {
+    position: absolute;
+    bottom: 15px;
+    right: 15px;
+    width: 40px;
+    height: 40px;
+    opacity: 0.1;
+    transition: transform 0.5s ease, opacity 0.5s ease;
+}
+
+.bliss-sauna-plunge-feature-icon-plunge svg {
+    width: 100%;
+    height: 100%;
+    fill: #4c6085;
+}
+
+.bliss-sauna-plunge-feature-card:hover .bliss-sauna-plunge-feature-icon-plunge {
+    transform: translateY(5px) scale(1.2);
+    opacity: 0.2;
+}
+
+/* Feature Card Badge */
+.bliss-sauna-plunge-feature-badge {
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    background: linear-gradient(135deg, #d4af37, #ffd700);
+    color: #161b40;
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 5px 10px;
+    border-radius: 20px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    transform: rotate(5deg) scale(0);
+    opacity: 0;
+    transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+                opacity 0.5s ease;
+}
+
+.bliss-sauna-plunge-feature-card:hover .bliss-sauna-plunge-feature-badge {
+    transform: rotate(5deg) scale(1);
+    opacity: 1;
+}
+
+/* Feature Card Focus Line */
+.bliss-sauna-plunge-feature-focus-line {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #d4af37, transparent);
+    transition: width 0.5s ease;
+}
+
+.bliss-sauna-plunge-feature-card:hover .bliss-sauna-plunge-feature-focus-line {
+    width: 70%;
+}
+
+/* Custom Animation for Feature Card Content on Hover */
+.bliss-sauna-plunge-feature-animate-content {
+    transition: transform 0.5s ease, opacity 0.5s ease;
+}
+
+.bliss-sauna-plunge-feature-card:hover .bliss-sauna-plunge-feature-animate-content {
+    transform: translateY(-5px);
+}
+
+/* Unique Separator Design for features */
+.bliss-sauna-plunge-separator {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, 
+                transparent, 
+                rgba(212, 175, 55, 0.3), 
+                transparent);
+    margin: 20px 0;
+    position: relative;
+}
+
+.bliss-sauna-plunge-separator::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 10px;
+    height: 5px;
+    background-color: rgba(212, 175, 55, 0.3);
+    border-radius: 50%;
+}
+
+/* Feature count badge */
+.bliss-sauna-plunge-feature-count {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: rgba(22, 27, 64, 0.2);
+}
+
+/* Custom water drop decoration for cold plunge */
+.bliss-sauna-plunge-water-drop {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    border-radius: 5px 5px 5px 0;
+    background-color: rgba(76, 96, 133, 0.1);
+    transform: rotate(45deg);
+    transition: transform 0.5s ease, opacity 0.5s ease;
+}
+
+.bliss-sauna-plunge-drop1 {
+    top: 20%;
+    right: 10%;
+}
+
+.bliss-sauna-plunge-drop2 {
+    top: 30%;
+    right: 5%;
+}
+
+.bliss-sauna-plunge-drop3 {
+    top: 40%;
+    right: 15%;
+}
+
+.bliss-sauna-plunge-feature-card:hover .bliss-sauna-plunge-water-drop {
+    transform: rotate(45deg) translateY(10px);
+    opacity: 0;
+}
+
+/* Animated Wood Grain Pattern */
+.bliss-sauna-plunge-wood-grain {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url("data:image/svg+xml,%3Csvg width='100' height='20' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 10 C30 15, 70 5, 100 10 L100 0 L0 0 Z' fill='%23a05728' fill-opacity='0.05'/%3E%3C/svg%3E");
+    background-size: 100px 20px;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+.bliss-sauna-plunge-feature-card:hover .bliss-sauna-plunge-wood-grain {
+    opacity: 1;
+}
+
+/* Responsive styles for this section */
+@media screen and (max-width: 992px) {
+    .bliss-sauna-plunge-features {
+        flex-wrap: wrap;
+    }
+
+    .bliss-sauna-plunge-feature-card {
+        flex: 0 0 calc(50% - 30px);
+        margin-bottom: 30px;
+    }
+
+    .bliss-sauna-plunge-title {
+        font-size: 3rem;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .bliss-sauna-plunge-feature-card {
+        flex: 0 0 100%;
+    }
+
+    .bliss-sauna-plunge-title {
+        font-size: 2.5rem;
+    }
+
+    .bliss-sauna-plunge-header {
+        margin-bottom: 40px;
+    }
+}
+
+@media screen and (max-width: 576px) {
+    .bliss-sauna-plunge-section {
+        padding: 80px 0 100px;
+    }
+
+    .bliss-sauna-plunge-title {
+        font-size: 2rem;
+    }
+
+    .bliss-sauna-plunge-description {
+        font-size: 1rem;
+    }
+}
+
+/* Animation for Learn More button shine effect */
+.bliss-sauna-plunge-learn-more::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.3),
+        transparent
+    );
+    transition: left 0.7s ease;
+    z-index: -1;
+}
+
+.bliss-sauna-plunge-learn-more:hover::after {
+    left: 100%;
+}
+
+/* Special Pulse Animation for Feature Check */
+@keyframes bliss_check_pulse_sauna {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(255, 215, 0, 0.5);
+    }
+    50% {
+        box-shadow: 0 0 0 10px rgba(255, 215, 0, 0);
+    }
+}
+
+.bliss-sauna-plunge-feature-card:hover .bliss-sauna-plunge-feature-check {
+    animation: bliss_check_pulse_sauna 2s infinite;
+}
+
+/* Custom List Style for Additional Feature Items */
+.bliss-sauna-plunge-feature-list {
+    margin: 15px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.bliss-sauna-plunge-feature-list-item {
+    position: relative;
+    padding-left: 20px;
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+    color: #4c6085;
+}
+
+.bliss-sauna-plunge-feature-list-item::before {
+    content: '•';
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: #d4af37;
+    font-size: 1.2rem;
+    line-height: 1;
+}
+
+/* Feature Card Hover State Shadow Extension */
+.bliss-sauna-plunge-feature-card::after {
+    content: '';
+    position: absolute;
+    bottom: -15px;
+    left: 5%;
+    width: 90%;
+    height: 15px;
+    background: linear-gradient(to bottom, 
+                rgba(0, 0, 0, 0.08), 
+                rgba(0, 0, 0, 0));
+    border-radius: 50%;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    z-index: -1;
+}
+
+.bliss-sauna-plunge-feature-card:hover::after {
+    opacity: 1;
+}
+
+
+
+.bliss-packages-section {
+    position: relative;
+    padding: 150px 0 180px;
+    height: max-content;
+    overflow: hidden;
+    background-color: var(--bliss-cream, #f8f1dc);
+}
+
+/* Custom background elements unique to Bliss */
+.bliss-packages-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.bliss-packages-heat-wave {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 45%;
+    height: 100%;
+    background: radial-gradient(ellipse at right top, rgba(255, 180, 0, 0.5) 0%, rgba(255, 180, 0, 0) 70%);
+    transform: skewX(-15deg);
+}
+
+.bliss-packages-cold-wave {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 40%;
+    height: 70%;
+    background: radial-gradient(ellipse at left bottom, rgba(173, 216, 230, 0.5) 0%, rgba(173, 216, 230, 0) 70%);
+    transform: skewX(15deg);
+}
+
+.bliss-packages-cedar-pattern {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.2;
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M15,15 L45,15 L45,45 L15,45 Z' stroke='%23a05728' stroke-width='1' fill='none' stroke-dasharray='4,4'/%3E%3Cpath d='M0,0 L60,60 M60,0 L0,60 M0,30 L60,30 M30,0 L30,60' stroke='%23a05728' stroke-width='0.5' fill='none' stroke-dasharray='2,6'/%3E%3C/svg%3E");
+}
+
+/* Custom sauna door transition effect */
+.bliss-packages-door-frame {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 10px;
+    background-color: #a05728;
+    opacity: 0.4;
+    z-index: 1;
+}
+
+.bliss-packages-door-frame-left {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 10px;
+    height: 100%;
+    background-color: #a05728;
+    opacity: 0.4;
+    z-index: 1;
+}
+
+.bliss-packages-door-frame-right {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 10px;
+    height: 100%;
+    background-color: #a05728;
+    opacity: 0.4;
+    z-index: 1;
+}
+
+.bliss-packages-door-frame-bottom {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 10px;
+    background-color: #a05728;
+    opacity: 0.4;
+    z-index: 1;
+}
+
+/* Header with unique Bliss-specific design */
+.bliss-packages-header {
+    position: relative;
+    margin-bottom: 80px;
+    text-align: center;
+    z-index: 2;
+}
+
+.bliss-packages-tagline {
+    display: inline-block;
+    position: relative;
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: #6a3805;
+    margin-bottom: 15px;
+}
+
+.bliss-packages-tagline::before,
+.bliss-packages-tagline::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    width: 50px;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(106, 56, 5, 0) 0%, rgba(106, 56, 5, 0.5) 50%, rgba(106, 56, 5, 0) 100%);
+}
+
+.bliss-packages-tagline::before {
+    right: calc(100% + 15px);
+}
+
+.bliss-packages-tagline::after {
+    left: calc(100% + 15px);
+}
+
+.bliss-packages-title {
+    position: relative;
+    width: 100%;
+    font-size: 3.5rem;
+    font-weight: 800;
+    color: #161b40;
+    margin-bottom: 30px;
+    display: inline-block;
+}
+
+.bliss-packages-title-underline {
+    position: absolute;
+    bottom: -5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 4px;
+    background: linear-gradient(90deg, transparent, #ffd700, transparent);
+    opacity: 0;
+    transition: width 1s ease, opacity 1s ease;
+}
+
+.bliss-packages-title:hover .bliss-packages-title-underline {
+    width: 80%;
+    opacity: 1;
+}
+
+.bliss-packages-description {
+    width: 100%;
+    margin: 0 auto;
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: #4c6085;
+}
+
+/* Unique product card design specific to Bliss sauna experience */
+.bliss-packages-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 50px;
+    position: relative;
+    z-index: 2;
+}
+
+.bliss-package-card {
+    position: relative;
+    flex: 1;
+    max-width: 350px;
+    min-height: 580px;
+    background-color: rgba(255, 255, 255, 0.8);
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.07);
+    transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1), 
+                box-shadow 0.6s ease;
+}
+
+/* Cedar plank design on cards */
+.bliss-package-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: repeating-linear-gradient(
+        0deg,
+        rgba(160, 87, 40, 0.02) 0px,
+        rgba(160, 87, 40, 0.02) 20px,
+        transparent 20px,
+        transparent 22px
+    );
+    opacity: 0;
+    transition: opacity 0.6s ease;
+    z-index: 0;
+}
+
+.bliss-package-card:hover {
+    transform: translateY(-15px);
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.1);
+}
+
+.bliss-package-card:hover::before {
+    opacity: 1;
+}
+
+/* Custom heat indicator that grows on hover */
+.bliss-package-heat-indicator {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    background: linear-gradient(90deg, #ffd700, #d4af37);
+    transform: scaleX(0.3);
+    transform-origin: left;
+    transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.bliss-package-card:hover .bliss-package-heat-indicator {
+    transform: scaleX(1);
+}
+
+.bliss-package-content {
+    position: relative;
+    padding: 40px 30px;
+    z-index: 1;
+}
+
+.bliss-package-name {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #161b40;
+    margin-bottom: 10px;
+    position: relative;
+    display: inline-block;
+}
+
+.bliss-package-name::after {
+    content: "";
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 40px;
+    height: 3px;
+    background-color: #ffd700;
+    transition: width 0.4s ease;
+}
+
+.bliss-package-card:hover .bliss-package-name::after {
+    width: 100%;
+}
+
+.bliss-package-price {
+    display: flex;
+    align-items: baseline;
+    margin: 25px 0;
+}
+
+.bliss-package-amount {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: #161b40;
+}
+
+.bliss-package-period {
+    font-size: 1.1rem;
+    color: #4c6085;
+    margin-left: 5px;
+}
+
+.bliss-package-description {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #4c6085;
+    margin-bottom: 30px;
+}
+
+/* Custom designed feature list */
+.bliss-package-features {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.bliss-package-feature {
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(76, 96, 133, 0.1);
+}
+
+.bliss-package-feature:last-child {
+    border-bottom: none;
+}
+
+.bliss-package-feature-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    margin-right: 15px;
+    color: #d4af37;
+    transition: transform 0.4s ease;
+}
+
+.bliss-package-feature:hover .bliss-package-feature-icon {
+    transform: scale(1.2);
+}
+
+.bliss-package-feature-text {
+    font-size: 0.95rem;
+    color: #4c6085;
+}
+
+/* Custom sauna door opening button */
+.bliss-package-button-container {
+    margin-top: 40px;
+    text-align: center;
+}
+
+.bliss-package-button {
+    position: relative;
+    display: inline-block;
+    padding: 15px 30px;
+    background-color: transparent;
+    color: #161b40;
+    font-size: 1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-decoration: none;
+    border: 2px solid #ffd700;
+    border-radius: 50px;
+    overflow: hidden;
+    z-index: 1;
+    transition: color 0.4s ease;
+}
+
+.bliss-package-button::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #ffd700;
+    z-index: -1;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.6s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.bliss-package-button:hover {
+    color: #161b40;
+}
+
+.bliss-package-button:hover::before {
+    transform: scaleX(1);
+    transform-origin: left;
+}
+
+/* Unique Featured Package design */
+.bliss-package-card.bliss-featured-package {
+    transform: scale(1.05);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+    border: 1px solid rgba(212, 175, 55, 0.3);
+}
+
+.bliss-package-card.bliss-featured-package:hover {
+    transform: translateY(-15px) scale(1.05);
+}
+
+.bliss-featured-label {
+    position: absolute;
+    top: 20px;
+    right: -35px;
+    width: 150px;
+    padding: 8px 10px;
+    border-radius: 40%;
+    background-color: #ffd700;
+    color: #161b40;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    text-align: center;
+    transform: rotate(45deg);
+    z-index: 2;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* Sauna ambiance elements */
+.bliss-package-ambiance {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100px;
+    background: linear-gradient(to top, rgba(160, 87, 40, 0.05), transparent);
+    opacity: 0;
+    transition: opacity 0.6s ease, height 0.6s ease;
+    z-index: 0;
+}
+
+.bliss-package-card:hover .bliss-package-ambiance {
+    opacity: 1;
+    height: 150px;
+}
+
+/* Steam effect for each card */
+.bliss-package-steam {
+    position: absolute;
+    bottom: -50px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.8) 0%, rgba(255, 255, 255, 0) 70%);
+    border-radius: 50%;
+    filter: blur(20px);
+    opacity: 0;
+    transition: opacity 0.8s ease, transform 0.8s ease;
+    z-index: -1;
+}
+
+.bliss-package-card:hover .bliss-package-steam {
+    opacity: 0.4;
+    transform: translateX(-50%) translateY(-30px);
+}
+
+/* Unique badge for custom membership perks */
+.bliss-package-perk-badge {
+    position: absolute;
+    top: -10px;
+    left: 30px;
+    padding: 5px 15px;
+    background: linear-gradient(90deg, #d4af37, #ffd700);
+    color: #161b40;
+    font-size: 0.8rem;
+    font-weight: 700;
+    border-radius: 20px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    transform: translateY(-50%);
+}
+
+/* Custom hover states for different packages */
+.bliss-package-card.bliss-escape-package:hover {
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.7));
+}
+
+.bliss-package-card.bliss-experience-package:hover {
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.7));
+}
+
+.bliss-package-card.bliss-club-package:hover {
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.7));
+}
+
+/* Wood grain texture that only appears on hover */
+.bliss-package-wood-texture {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url("data:image/svg+xml,%3Csvg width='200' height='200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise' x='0%25' y='0%25' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.05' numOctaves='2' result='noise'/%3E%3CfeDisplacementMap in='SourceGraphic' in2='noise' scale='5'/%3E%3C/filter%3E%3Crect x='0' y='0' width='200' height='200' fill='%23a05728' filter='url(%23noise)' opacity='0.05'/%3E%3C/svg%3E");
+    opacity: 0;
+    transition: opacity 0.6s ease;
+    z-index: -1;
+}
+
+.bliss-package-card:hover .bliss-package-wood-texture {
+    opacity: 1;
+}
+
+/* Unique wellness icons floating effect */
+.bliss-package-wellness-icon {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    opacity: 0.1;
+    z-index: 1;
+}
+
+.bliss-package-wellness-icon svg {
+    width: 100%;
+    height: 100%;
+    fill: #a05728;
+}
+
+.bliss-wellness-icon-1 {
+    top: 60px;
+    right: 20px;
+    animation: bliss_package_float_1 8s infinite ease-in-out;
+}
+
+.bliss-wellness-icon-2 {
+    bottom: 100px;
+    right: 30px;
+    animation: bliss_package_float_2 9s infinite ease-in-out;
+}
+
+.bliss-wellness-icon-3 {
+    top: 150px;
+    left: 20px;
+    animation: bliss_package_float_3 10s infinite ease-in-out;
+}
+
+@keyframes bliss_package_float_1 {
+    0%, 100% {
+        transform: translateY(0) rotate(0);
+    }
+    50% {
+        transform: translateY(-15px) rotate(10deg);
+    }
+}
+
+@keyframes bliss_package_float_2 {
+    0%, 100% {
+        transform: translateY(0) rotate(0);
+    }
+    50% {
+        transform: translateY(15px) rotate(-10deg);
+    }
+}
+
+@keyframes bliss_package_float_3 {
+    0%, 100% {
+        transform: translateY(0) rotate(0);
+    }
+    50% {
+        transform: translateY(-10px) rotate(5deg);
+    }
+}
+
+/* Custom sauna benefit highlight that appears on hover */
+.bliss-package-benefit-highlight {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%) scale(0);
+    width: 80%;
+    padding: 15px;
+    background-color: rgba(255, 215, 0, 0.1);
+    border: 1px solid rgba(255, 215, 0, 0.3);
+    border-radius: 10px;
+    opacity: 0;
+    transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.5s ease;
+}
+
+.bliss-package-benefit-text {
+    font-size: 0.85rem;
+    font-weight: 500;
+    font-style: italic;
+    color: #6a3805;
+    text-align: center;
+}
+
+.bliss-package-card:hover .bliss-package-benefit-highlight {
+    transform: translate(-50%, 100%) scale(1);
+    opacity: 1;
+}
+
+/* Cedar sauna elements that change on hover */
+.bliss-package-cedar-element {
+    position: absolute;
+    width: 100%;
+    height: 5px;
+    background-color: #a05728;
+    opacity: 0.1;
+    transition: height 0.6s ease, opacity 0.6s ease;
+    z-index: 0;
+}
+
+.bliss-package-cedar-top {
+    top: 0;
+    left: 0;
+}
+
+.bliss-package-cedar-bottom {
+    bottom: 0;
+    left: 0;
+}
+
+.bliss-package-card:hover .bliss-package-cedar-element {
+    height: 10px;
+    opacity: 0.15;
+}
+
+/* Package comparison tooltip that appears on hover */
+.bliss-package-comparison-tooltip {
+    position: absolute;
+    top: 0;
+    right: 0;
+    padding: 5px;
+    background-color: #161b40;
+    color: #fff;
+    font-size: 1rem;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    opacity: 0.7;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    z-index: 10;
+}
+
+.bliss-package-comparison-tooltip:hover {
+    opacity: 1;
+    transform: scale(1.1);
+}
+
+.bliss-package-tooltip-content {
+    position: absolute;
+    top: 40px;
+    right: 0;
+    width: 200px;
+    padding: 15px;
+    background-color: #161b40;
+    color: #fff;
+    font-size: 0.85rem;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    opacity: 0;
+    transform: translateY(-10px);
+    pointer-events: none;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    z-index: 10;
+}
+
+.bliss-package-comparison-tooltip:hover + .bliss-package-tooltip-content {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Heat capacity indicator */
+.bliss-package-heat-capacity {
+    display: flex;
+    align-items: center;
+    margin-top: 15px;
+}
+
+.bliss-package-heat-label {
+    font-size: 0.8rem;
+    color: #4c6085;
+    margin-right: 10px;
+}
+
+.bliss-package-heat-dots {
+    display: flex;
+}
+
+.bliss-package-heat-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: #d4af37;
+    margin-right: 5px;
+    opacity: 0.3;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.bliss-package-heat-dot.active {
+    opacity: 1;
+}
+
+.bliss-package-card:hover .bliss-package-heat-dot.active {
+    transform: scale(1.3);
+}
+
+/* Responsive styles for packages section */
+@media screen and (max-width: 1200px) {
+    .bliss-packages-container {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .bliss-package-card {
+        flex: 0 0 calc(50% - 30px);
+        margin-bottom: 30px;
+    }
+
+    .bliss-package-card.bliss-featured-package {
+        flex: 0 0 calc(50% - 30px);
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .bliss-packages-section {
+        padding: 100px 0 120px;
+    }
+
+    .bliss-packages-title {
+        font-size: 2.8rem;
+    }
+
+    .bliss-package-card,
+    .bliss-package-card.bliss-featured-package {
+        flex: 0 0 100%;
+        max-width: 400px;
+        margin-bottom: 40px;
+    }
+
+    .bliss-package-card.bliss-featured-package {
+        transform: scale(1);
+    }
+
+    .bliss-package-card.bliss-featured-package:hover {
+        transform: translateY(-15px) scale(1);
+    }
+}
+
+@media screen and (max-width: 576px) {
+    .bliss-packages-section {
+        padding: 80px 0 100px;
+    }
+
+    .bliss-packages-title {
+        font-size: 2.3rem;
+    }
+
+    .bliss-packages-description {
+        font-size: 1rem;
+    }
+
+    .bliss-package-content {
+        padding: 30px 20px;
+    }
+}
+
+
+
+/* PREMIUM WELLNESS ADD-ONS SECTION - UNIQUE DESIGN */
+.bliss-addons-section {
+    position: relative;
+    padding: 120px 0 160px;
+    height: max-content;
+    background-color: var(--bliss-cream, #f8f1dc);
+}
+
+/* Custom geometric background unique to add-ons section */
+.bliss-addons-geometric-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.03;
+    background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23161b40' fill-opacity='0.5'%3E%3Cpath d='M0 0h40v40H0V0zm40 40h40v40H40V40zm0-40h2l-2 2V0zm0 4l4-4h2l-6 6V4zm0 4l8-8h2L40 10V8zm0 4L52 0h2L40 14v-2zm0 4L56 0h2L40 18v-2zm0 4L60 0h2L40 22v-2zm0 4L64 0h2L40 26v-2zm0 4L68 0h2L40 30v-2zm0 4L72 0h2L40 34v-2zm0 4L76 0h2L40 38v-2zm0 4L80 0v2L42 40h-2zm4 0L80 4v2L46 40h-2zm4 0L80 8v2L50 40h-2zm4 0l28-28v2L54 40h-2zm4 0l24-24v2L58 40h-2zm4 0l20-20v2L62 40h-2zm4 0l16-16v2L66 40h-2zm4 0l12-12v2L70 40h-2zm4 0l8-8v2l-6 6h-2zm4 0l4-4v2l-2 2h-2z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    z-index: 0;
+}
+
+/* Unique section title styling */
+.bliss-addons-header {
+    position: relative;
+    text-align: center;
+    margin-bottom: 70px;
+    z-index: 2;
+}
+
+.bliss-addons-subtitle {
+    display: inline-block;
+    font-size: 1rem;
+    font-weight: 500;
+    color: #4c6085;
+    margin-bottom: 15px;
+    letter-spacing: 1px;
+    position: relative;
+    padding: 0 20px;
+}
+
+.bliss-addons-subtitle::before {
+    content: "☯";
+    position: absolute;
+    top: -10px;
+    left: -10px;
+    color: rgba(160, 87, 40, 0.6);
+    font-size: 1.9rem;
+}
+
+.bliss-addons-title {
+    font-size: 3.2rem;
+    width: 100%;
+    font-weight: 800;
+    color: #161b40;
+    margin-bottom: 25px;
+    position: relative;
+    display: inline-block;
+}
+
+.bliss-addons-title-part {
+    position: relative;
+    display: inline-block;
+}
+
+.bliss-addons-title-part::after {
+    content: "";
+    position: absolute;
+    bottom: 5px;
+    left: 0;
+    width: 100%;
+    height: 8px;
+    background: linear-gradient(90deg, rgba(255, 215, 0, 0.3) 0%, rgba(212, 175, 55, 0.5) 100%);
+    z-index: -1;
+    transform: skewX(-15deg);
+}
+
+.bliss-addons-description {
+    max-width: 800px;
+    margin: 0 auto;
+    font-size: 1.1rem;
+    line-height: 1.7;
+    color: #4c6085;
+}
+
+/* Unique hexagonal card grid layout */
+.bliss-addons-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 40px;
+    margin: 70px 0;
+    position: relative;
+    z-index: 2;
+}
+
+/* Unique addon card design - hexagon-inspired */
+.bliss-addon-card {
+    position: relative;
+    width: 340px;
+    min-height: 360px;
+    background-color: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275), 
+                box-shadow 0.6s ease;
+}
+
+/* Unique hexagon shape hint */
+.bliss-addon-card::before {
+    content: "";
+    position: absolute;
+    top: -60px;
+    right: -60px;
+    width: 200px;
+    height: 200px;
+    background: linear-gradient(135deg, rgba(255, 215, 0, 0.1) 0%, rgba(255, 215, 0, 0) 70%);
+    border-radius: 0;
+    transform: rotate(45deg);
+    transition: transform 0.6s ease, background 0.6s ease;
+    z-index: 0;
+}
+
+.bliss-addon-card::after {
+    content: "";
+    position: absolute;
+    bottom: -60px;
+    left: -60px;
+    width: 200px;
+    height: 200px;
+    background: linear-gradient(135deg, rgba(255, 215, 0, 0.1) 0%, rgba(255, 215, 0, 0) 70%);
+    border-radius: 0;
+    transform: rotate(45deg);
+    transition: transform 0.6s ease, background 0.6s ease;
+    z-index: 0;
+}
+
+.bliss-addon-card:hover {
+    transform: translateY(-15px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+}
+
+.bliss-addon-card:hover::before {
+    transform: rotate(60deg);
+    background: linear-gradient(135deg, rgba(255, 215, 0, 0.2) 0%, rgba(255, 215, 0, 0) 70%);
+}
+
+.bliss-addon-card:hover::after {
+    transform: rotate(30deg);
+    background: linear-gradient(135deg, rgba(255, 215, 0, 0.2) 0%, rgba(255, 215, 0, 0) 70%);
+}
+
+/* Custom circle indicator on top */
+.bliss-addon-circle {
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.bliss-addon-circle-cold {
+    background: linear-gradient(135deg, #a0d8ef 0%, #73b9e5 100%);
+}
+
+.bliss-addon-circle-aroma {
+    background: linear-gradient(135deg, #f5a9b8 0%, #e57373 100%);
+}
+
+.bliss-addon-circle-extend {
+    background: linear-gradient(135deg, #a5d6a7 0%, #66bb6a 100%);
+}
+
+.bliss-addon-circle i {
+    color: white;
+    font-size: 1.2rem;
+}
+
+.bliss-addon-card:hover .bliss-addon-circle {
+    transform: translateX(-50%) scale(1.2);
+}
+
+.bliss-addon-content {
+    position: relative;
+    padding: 40px 30px 30px;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.bliss-addon-name {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #161b40;
+    margin-bottom: 15px;
+    position: relative;
+    display: inline-block;
+}
+
+.bliss-addon-price {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: #161b40;
+    margin-bottom: 20px;
+}
+
+.bliss-addon-description {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #4c6085;
+    margin-bottom: 30px;
+    flex-grow: 1;
+}
+
+/* Unique radial progress bar for each addon */
+.bliss-addon-effect {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.bliss-addon-effect-label {
+    font-size: 0.9rem;
+    color: #4c6085;
+    margin-right: 15px;
+    min-width: 80px;
+}
+
+.bliss-addon-radial-progress {
+    position: relative;
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background-color: rgba(76, 96, 133, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 10px;
+}
+
+.bliss-addon-progress-circle {
+    position: absolute;
+    top: 5px;
+    left: 5px;
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: conic-gradient(#ffd700 0%, rgba(255, 215, 0, 0.2) 0%);
+    transition: background 1.5s ease;
+}
+
+.bliss-addon-progress-circle::before {
+    content: "";
+    position: absolute;
+    top: 5px;
+    left: 5px;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.9);
+}
+
+.bliss-addon-progress-value {
+    position: relative;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #161b40;
+    z-index: 1;
+}
+
+/* Unique Benefit Tag Design */
+.bliss-addon-benefits {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.bliss-addon-benefit-tag {
+    padding: 5px 12px;
+    background-color: rgba(76, 96, 133, 0.1);
+    border-radius: 20px;
+    font-size: 0.8rem;
+    color: #4c6085;
+    transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
+}
+
+.bliss-addon-card:hover .bliss-addon-benefit-tag {
+    background-color: rgba(212, 175, 55, 0.2);
+    color: #6a3805;
+    transform: scale(1.05);
+}
+
+/* Unique button design for add-ons */
+.bliss-addon-button {
+    display: inline-block;
+    padding: 14px 28px;
+    background-color: transparent;
+    color: #161b40;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 2px solid #161b40;
+    border-radius: 50px;
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+    text-align: center;
+}
+
+.bliss-addon-button::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #161b40;
+    transform: scaleY(0);
+    transform-origin: bottom;
+    transition: transform 0.4s ease;
+    z-index: -1;
+}
+
+.bliss-addon-button:hover {
+    color: #ffd700;
+}
+
+.bliss-addon-button:hover::before {
+    transform: scaleY(1);
+}
+
+/* Unique 3D elements for each addon */
+.bliss-addon-3d-element {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    top: 20px;
+    right: 20px;
+    transition: transform 0.5s ease, opacity 0.5s ease;
+    opacity: 0.6;
+    transform: rotate(0) translate(0);
+    z-index: 0;
+}
+
+.bliss-addon-card:hover .bliss-addon-3d-element {
+    transform: rotate(15deg) translate(-5px, -5px);
+    opacity: 0.9;
+}
+
+.bliss-addon-icon-cold svg {
+    fill: #73b9e5;
+    opacity: 0.3;
+}
+
+.bliss-addon-icon-aroma svg {
+    fill: #e57373;
+    opacity: 0.3;
+}
+
+.bliss-addon-icon-extend svg {
+    fill: #66bb6a;
+    opacity: 0.3;
+}
+
+/* Progress bar animations for different values */
+.bliss-cold-progress {
+    background: conic-gradient(#73b9e5 360deg, rgba(115, 185, 229, 0.2) 0%);
+}
+
+.bliss-aroma-progress {
+    background: conic-gradient(#e57373 360deg, rgba(229, 115, 115, 0.2) 0%);
+}
+
+.bliss-extend-progress {
+    background: conic-gradient(#66bb6a 360deg, rgba(102, 187, 106, 0.2) 0%);
+}
+
+/* Responsive design */
+@media screen and (max-width: 1200px) {
+    .bliss-addons-grid {
+        gap: 30px;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .bliss-addons-section {
+        padding: 80px 0 100px;
+    }
+
+    .bliss-addons-title {
+        font-size: 2.5rem;
+    }
+
+    .bliss-addons-grid {
+        gap: 40px;
+    }
+
+    .bliss-addon-card {
+        width: 100%;
+        max-width: 380px;
+    }
+}
+
+@media screen and (max-width: 576px) {
+    .bliss-addons-section {
+        padding: 60px 0 80px;
+    }
+
+    .bliss-addons-title {
+        font-size: 2rem;
+    }
+
+    .bliss-addon-content {
+        padding: 35px 25px 25px;
+    }
+}
+
+/* SVG filter for texture */
+.bliss-addon-filter-texture {
+    position: absolute;
+    width: 0;
+    height: 0;
+    visibility: hidden;
+}
+
+/* Custom curved decorative elements */
+.bliss-addons-curved-decoration {
+    position: absolute;
+    width: 100%;
+    height: 100px;
+    bottom: 0;
+    left: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'%3E%3Cpath fill='%23000000' fill-opacity='0.1' d='M0,224L60,213.3C120,203,240,181,360,181.3C480,181,600,203,720,224C840,245,960,267,1080,266.7C1200,267,1320,245,1380,234.7L1440,224L1440,320L1380,320C1320,320,1200,320,1080,320C960,320,840,320,720,320C600,320,480,320,360,320C240,320,120,320,60,320L0,320Z'%3E%3C/path%3E%3C/svg%3E");
+    transform: skewY(-1deg);
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Custom decorative bubble elements */
+.bliss-addons-bubble {
+    position: absolute;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.8);
+    pointer-events: none;
+}
+
+.bliss-bubble-1 {
+    width: 100px;
+    height: 100px;
+    top: 10%;
+    left: 5%;
+    opacity: 0.4;
+}
+
+.bliss-bubble-2 {
+    width: 60px;
+    height: 60px;
+    top: 30%;
+    right: 8%;
+    opacity: 0.3;
+}
+
+.bliss-bubble-3 {
+    width: 80px;
+    height: 80px;
+    bottom: 15%;
+    left: 12%;
+    opacity: 0.2;
+}
+
+/* Unique floating elements animation */
+@keyframes bliss_addons_float_1 {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-15px);
+    }
+}
+
+@keyframes bliss_addons_float_2 {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(15px);
+    }
+}
+
+.bliss-bubble-1 {
+    animation: bliss_addons_float_1 12s infinite ease-in-out;
+}
+
+.bliss-bubble-2 {
+    animation: bliss_addons_float_2 10s infinite ease-in-out;
+}
+
+.bliss-bubble-3 {
+    animation: bliss_addons_float_1 8s infinite ease-in-out;
+}
+
+
+
+
+/* BLISS SAVINGS SECTION - UNIQUE DESIGN */
+.bliss-savings-section {
+    position: relative;
+    padding: 140px 0 160px;
+    height: max-content;
+    background-color: var(--bliss-cream, #f8f1dc);
+}
+
+/* Unique background for this section - dynamic gradient stripes */
+.bliss-savings-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(45deg, 
+        transparent 0%, 
+        transparent 48%, 
+        rgba(255, 215, 0, 0.03) 48%, 
+        rgba(255, 215, 0, 0.03) 52%, 
+        transparent 52%, 
+        transparent 100%
+    );
+    background-size: 30px 30px;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Diagonal cutter divider at the top */
+.bliss-savings-divider {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100px;
+    border-bottom: 2px solid rgba(255, 215, 0, 1);
+    transform: skewY(-1deg);
+    background-color: rgb(0, 0, 0, 0.1);
+    z-index: 1;
+}
+
+/* Unique layered effect at the bottom */
+.bliss-savings-wave {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 500px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'%3E%3Cpath fill='%23000000' fill-opacity='0.1' d='M0,256L34.3,266.7C68.6,277,137,299,206,282.7C274.3,267,343,213,411,192C480,171,549,181,617,192C685.7,203,754,213,823,218.7C891.4,224,960,224,1029,202.7C1097.1,181,1166,139,1234,122.7C1302.9,107,1371,117,1406,122.7L1440,128L1440,320L1405.7,320C1371.4,320,1303,320,1234,320C1165.7,320,1097,320,1029,320C960,320,891,320,823,320C754.3,320,686,320,617,320C548.6,320,480,320,411,320C342.9,320,274,320,206,320C137.1,320,69,320,34,320L0,320Z'%3E%3C/path%3E%3C/svg%3E");
+    background-size: cover;
+    background-position: bottom;
+    pointer-events: none;
+    overflow: visible;
+    border-bottom: 2px solid rgba(255, 215, 0, 1);
+    z-index: 1;
+}
+
+/* Unique header style */
+.bliss-savings-header {
+    position: relative;
+    text-align: center;
+    margin-bottom: 60px;
+    z-index: 2;
+}
+
+.bliss-savings-label {
+    display: inline-block;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #4c6085;
+    background-color: rgba(76, 96, 133, 0.08);
+    padding: 8px 16px;
+    border-radius: 50px;
+    margin-bottom: 20px;
+}
+
+.bliss-savings-title {
+    width: 100%;
+    font-size: 3.4rem;
+    font-weight: 800;
+    color: #161b40;
+    margin-bottom: 25px;
+    position: relative;
+    display: inline-block;
+}
+
+/* Unique animated underline */
+.bliss-savings-title::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -5px;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(to right, transparent, #ffd700, transparent);
+    transform-origin: center;
+    animation: bliss_savings_pulse 3s infinite;
+}
+
+@keyframes bliss_savings_pulse {
+    0%, 100% {
+        opacity: 0.5;
+        transform: scaleX(0.8);
+    }
+    50% {
+        opacity: 1;
+        transform: scaleX(1);
+    }
+}
+
+.bliss-savings-description {
+    max-width: 700px;
+    margin: 0 auto;
+    font-size: 1.1rem;
+    line-height: 1.7;
+    color: #4c6085;
+}
+
+/* Unique discount tier layout */
+.bliss-savings-tiers {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    gap: 20px;
+    margin: 60px 0;
+    position: relative;
+    z-index: 2;
+}
+
+/* Unique pyramid-like visual progression */
+.bliss-savings-tier {
+    position: relative;
+    flex: 1;
+    max-width: 220px;
+    min-height: 300px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 20px;
+    background-color: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1),
+                box-shadow 0.5s ease;
+}
+
+/* Unique tier connector lines */
+.bliss-tier-connector {
+    position: absolute;
+    top: 50%;
+    right: -20px;
+    width: 20px;
+    height: 2px;
+    background-color: rgba(255, 215, 0, 0.3);
+    z-index: 3;
+}
+
+.bliss-tier-connector::before,
+.bliss-tier-connector::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    height: 2px;
+    background-color: rgba(255, 215, 0, 0.3);
+}
+
+.bliss-tier-connector::before {
+    right: 0;
+    width: 6px;
+    transform: rotate(30deg);
+    transform-origin: right;
+}
+
+.bliss-tier-connector::after {
+    right: 0;
+    width: 6px;
+    transform: rotate(-30deg);
+    transform-origin: right;
+}
+
+/* Unique corner accents specific to savings tiers */
+.bliss-tier-corner {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    border: 2px solid rgba(255, 215, 0, 0.3);
+    z-index: 1;
+}
+
+.bliss-tier-corner-top-left {
+    top: 10px;
+    left: 10px;
+    border-bottom: none;
+    border-right: none;
+    border-top-left-radius: 5px;
+}
+
+.bliss-tier-corner-top-right {
+    top: 10px;
+    right: 10px;
+    border-bottom: none;
+    border-left: none;
+    border-top-right-radius: 5px;
+}
+
+.bliss-tier-corner-bottom-left {
+    bottom: 10px;
+    left: 10px;
+    border-top: none;
+    border-right: none;
+    border-bottom-left-radius: 5px;
+}
+
+.bliss-tier-corner-bottom-right {
+    bottom: 10px;
+    right: 10px;
+    border-top: none;
+    border-left: none;
+    border-bottom-right-radius: 5px;
+}
+
+/* Unique tier hover effect */
+.bliss-savings-tier:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+}
+
+.bliss-savings-tier:hover .bliss-tier-corner {
+    border-color: rgba(255, 215, 0, 0.6);
+}
+
+/* Unique shimmering effect on hover */
+.bliss-tier-shimmer {
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.2),
+        transparent
+    );
+    z-index: 1;
+    transition: left 0.5s ease;
+}
+
+.bliss-savings-tier:hover .bliss-tier-shimmer {
+    left: 100%;
+}
+
+/* Visual progression in tier design */
+.bliss-tier-1 {
+    transform: translateY(20px);
+    z-index: 1;
+}
+
+.bliss-tier-2 {
+    transform: translateY(10px);
+    z-index: 2;
+}
+
+.bliss-tier-3 {
+    z-index: 3;
+}
+
+.bliss-tier-4 {
+    transform: translateY(-10px);
+    z-index: 4;
+}
+
+/* Hover states correcting transformations */
+.bliss-tier-1:hover {
+    transform: translateY(10px);
+}
+
+.bliss-tier-2:hover {
+    transform: translateY(0);
+}
+
+.bliss-tier-3:hover {
+    transform: translateY(-10px);
+}
+
+.bliss-tier-4:hover {
+    transform: translateY(-20px);
+}
+
+/* Unique discount percentage styling */
+.bliss-tier-percentage {
+    font-size: 4rem;
+    font-weight: 800;
+    color: #161b40;
+    margin-bottom: 15px;
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.bliss-tier-percentage::after {
+    content: "%";
+    font-size: 1.5rem;
+    margin-left: 5px;
+    font-weight: 600;
+    align-self: flex-start;
+    margin-top: 15px;
+}
+
+/* Stylish label */
+.bliss-tier-label {
+    text-transform: uppercase;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #4c6085;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+    position: relative;
+}
+
+.bliss-tier-label::before,
+.bliss-tier-label::after {
+    content: "—";
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    font-weight: 400;
+    color: rgba(76, 96, 133, 0.5);
+}
+
+.bliss-tier-label::before {
+    left: -15px;
+}
+
+.bliss-tier-label::after {
+    right: -15px;
+}
+
+/* Tier description */
+.bliss-tier-description {
+    font-size: 0.95rem;
+    text-align: center;
+    color: #4c6085;
+    margin-top: 10px;
+}
+
+/* Progress indicator unique to savings tiers */
+.bliss-tier-progress {
+    display: flex;
+    margin-top: 30px;
+    position: relative;
+}
+
+.bliss-tier-progress-point {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: rgba(76, 96, 133, 0.2);
+    margin: 0 3px;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.bliss-tier-progress-active {
+    background-color: #ffd700;
+}
+
+.bliss-savings-tier:hover .bliss-tier-progress-active {
+    transform: scale(1.3);
+}
+
+/* Unique color accents for different tiers */
+.bliss-tier-1 {
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.5));
+    border-bottom: 3px solid rgba(255, 215, 0, 0.3);
+}
+
+.bliss-tier-2 {
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0.55));
+    border-bottom: 3px solid rgba(255, 215, 0, 0.4);
+}
+
+.bliss-tier-3 {
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.6));
+    border-bottom: 3px solid rgba(255, 215, 0, 0.5);
+}
+
+.bliss-tier-4 {
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.65));
+    border-bottom: 3px solid rgba(255, 215, 0, 0.6);
+}
+
+/* Call to action button */
+.bliss-savings-cta-container {
+    display: flex;
+    justify-content: center;
+    margin-top: 50px;
+    position: relative;
+    z-index: 2;
+}
+
+.bliss-savings-cta {
+    position: relative;
+    display: inline-block;
+    padding: 16px 40px;
+    background: linear-gradient(90deg, #ffd700, #d4af37);
+    color: #161b40;
+    font-size: 1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-decoration: none;
+    border-radius: 50px;
+    box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+    overflow: hidden;
+    z-index: 1;
+    transition: transform 0.5s ease, box-shadow 0.5s ease;
+}
+
+.bliss-savings-cta::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, #d4af37, #ffd700);
+    opacity: 0;
+    z-index: -1;
+    transition: opacity 0.5s ease;
+}
+
+.bliss-savings-cta:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(212, 175, 55, 0.4);
+}
+
+.bliss-savings-cta:hover::before {
+    opacity: 1;
+}
+
+/* Unique pulsing animation for CTA button */
+.bliss-savings-cta::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: 2px solid rgba(212, 175, 55, 0.3);
+    border-radius: 50px;
+    animation: bliss_savings_cta_pulse 2s infinite;
+    opacity: 0;
+    z-index: -2;
+}
+
+@keyframes bliss_savings_cta_pulse {
+    0% {
+        transform: scale(1);
+        opacity: 0.7;
+    }
+    70% {
+        transform: scale(1.1);
+        opacity: 0;
+    }
+    100% {
+        transform: scale(1.1);
+        opacity: 0;
+    }
+}
+
+/* Floating dollar sign decorations */
+.bliss-dollar-decoration {
+    position: absolute;
+    font-family: 'Georgia', serif;
+    font-size: 3rem;
+    font-weight: 700;
+    color: rgba(255, 215, 0, 0.4);
+    z-index: 0;
+    user-select: none;
+    pointer-events: none;
+}
+
+.bliss-dollar-1 {
+    top: 30%;
+    left: 10%;
+    animation: bliss_savings_float_1 15s infinite ease-in-out;
+    transform: rotate(-15deg);
+}
+
+.bliss-dollar-2 {
+    top: 20%;
+    right: 15%;
+    animation: bliss_savings_float_2 12s infinite ease-in-out;
+    transform: rotate(10deg);
+}
+
+.bliss-dollar-3 {
+    bottom: 25%;
+    left: 15%;
+    animation: bliss_savings_float_1 18s infinite ease-in-out;
+    transform: rotate(5deg);
+}
+
+.bliss-dollar-4 {
+    bottom: 15%;
+    right: 10%;
+    animation: bliss_savings_float_2 20s infinite ease-in-out;
+    transform: rotate(-10deg);
+}
+
+@keyframes bliss_savings_float_1 {
+    0%, 100% {
+        transform: translateY(0) rotate(-15deg);
+    }
+    50% {
+        transform: translateY(-30px) rotate(-5deg);
+    }
+}
+
+@keyframes bliss_savings_float_2 {
+    0%, 100% {
+        transform: translateY(0) rotate(10deg);
+    }
+    50% {
+        transform: translateY(30px) rotate(20deg);
+    }
+}
+
+/* Unique scale effect for percentage on hover */
+.bliss-savings-tier:hover .bliss-tier-percentage {
+    transform: scale(1.1);
+    color: #161b40;
+}
+
+/* Responsive styles */
+@media screen and (max-width: 1200px) {
+    .bliss-savings-tiers {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .bliss-savings-tier {
+        flex: 0 0 calc(50% - 20px);
+        max-width: calc(50% - 20px);
+    }
+
+    .bliss-tier-1, .bliss-tier-2, .bliss-tier-3, .bliss-tier-4 {
+        transform: translateY(0);
+    }
+
+    .bliss-savings-tier:hover {
+        transform: translateY(-10px);
+    }
+
+    .bliss-tier-connector {
+        display: none;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .bliss-savings-section {
+        padding: 100px 0 120px;
+    }
+
+    .bliss-savings-title {
+        font-size: 2.8rem;
+    }
+
+    .bliss-savings-tier {
+        flex: 0 0 calc(50% - 15px);
+        max-width: calc(50% - 15px);
+        min-height: 260px;
+    }
+}
+
+@media screen and (max-width: 576px) {
+    .bliss-savings-section {
+        padding: 80px 0 100px;
+    }
+
+    .bliss-savings-title {
+        font-size: 2.3rem;
+    }
+
+    .bliss-savings-tier {
+        flex: 0 0 100%;
+        max-width: 100%;
+        margin-bottom: 20px;
+    }
+}
+
+
+/* BLISS BENEFITS SECTION - UNIQUE DESIGN */
+.bliss-benefits-section {
+    position: relative;
+    padding: 160px 0 180px;
+    height: max-content;
+    overflow: hidden;
+    background-color: var(--bliss-cream, #f8f1dc);
+}
+
+/* Unique 3D perspective background with depth */
+.bliss-benefits-perspective {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    perspective: 1000px;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.bliss-benefits-3d-plane {
+    position: absolute;
+    width: 300%;
+    height: 300%;
+    top: -125%;
+    left: -125%;
+    background: linear-gradient(135deg, rgba(160, 87, 40, 0.2) 0%, rgba(160, 87, 40, 0) 70%);
+    transform-style: preserve-3d;
+    transform: rotateX(45deg) rotateZ(-10deg);
+    border: 1px solid rgba(160, 87, 40, 0.1);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.05);
+}
+
+.bliss-benefits-3d-grid {
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    top: -50%;
+    left: -50%;
+    background-image: 
+        linear-gradient(rgba(160, 87, 40, 0.3) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(160, 87, 40, 0.2) 1px, transparent 1px);
+    background-size: 50px 50px;
+    transform: rotateX(45deg) rotateZ(-10deg) translateZ(-100px);
+}
+
+/* Unique header style with angle brackets */
+.bliss-benefits-header {
+    position: relative;
+    text-align: center;
+    margin-bottom: 70px;
+    z-index: 2;
+}
+
+.bliss-benefits-tagline {
+    position: relative;
+    display: inline-block;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #161b40;
+    padding: 0 30px;
+    margin-bottom: 15px;
+}
+
+.bliss-benefits-tagline::before,
+.bliss-benefits-tagline::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    width: 20px;
+    height: 1px;
+    background-color: #a05728;
+    transform: translateY(-50%);
+}
+
+.bliss-benefits-tagline::before {
+    left: 0;
+    transform: translateY(-50%) rotate(-30deg);
+}
+
+.bliss-benefits-tagline::after {
+    right: 0;
+    transform: translateY(-50%) rotate(30deg);
+}
+
+.bliss-benefits-title {
+    font-size: 3.5rem;
+    font-weight: 800;
+    color: #161b40;
+    margin-bottom: 25px;
+    position: relative;
+}
+
+/* Unique bracket decoration */
+.bliss-benefits-title::before,
+.bliss-benefits-title::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 40px;
+    height: 80%;
+    opacity: 0.2;
+}
+
+.bliss-benefits-title::before {
+    left: -60px;
+    border-left: 3px solid #a05728;
+    border-top: 3px solid #a05728;
+    border-bottom: 3px solid #a05728;
+}
+
+.bliss-benefits-title::after {
+    right: -60px;
+    border-right: 3px solid #a05728;
+    border-top: 3px solid #a05728;
+    border-bottom: 3px solid #a05728;
+}
+
+.bliss-benefits-description {
+    max-width: 800px;
+    margin: 0 auto;
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: #4c6085;
+}
+
+/* Contact info ribbon */
+.bliss-benefits-contact {
+    display: inline-block;
+    position: relative;
+    background-color: rgba(255, 215, 0, 0.1);
+    border: 1px dashed rgba(255, 215, 0, 0.3);
+    padding: 12px 25px;
+    border-radius: 8px;
+    margin-top: 25px;
+    color: #6a3805;
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+.bliss-benefits-contact a {
+    color: #a05728;
+    font-weight: 700;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.bliss-benefits-contact a:hover {
+    color: #d4af37;
+}
+
+/* Unique asymmetrical layout with image in middle */
+.bliss-benefits-container {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    position: relative;
+    z-index: 2;
+    margin-top: 80px;
+}
+
+.bliss-benefits-left,
+.bliss-benefits-right {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.bliss-benefits-image {
+    flex: 1;
+    max-width: 35%;
+    position: relative;
+}
+
+.bliss-benefits-image img {
+    width: 100%;
+    height: auto;
+    min-height: 300px;
+    border-radius: 20px;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.15);
+    object-fit: cover;
+    transition: transform 0.5s ease, box-shadow 0.5s ease;
+}
+
+.bliss-benefits-image:hover img {
+    transform: scale(1.03);
+    box-shadow: 0 40px 80px rgba(0, 0, 0, 0.2);
+}
+
+/* Unique image decorative elements */
+.bliss-benefits-image-border {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    right: 20px;
+    bottom: 20px;
+    border: 2px solid rgba(255, 215, 0, 0.3);
+    border-radius: 20px;
+    pointer-events: none;
+    z-index: 1;
+    transition: transform 0.5s ease;
+}
+
+.bliss-benefits-image:hover .bliss-benefits-image-border {
+    transform: scale(1.1);
+}
+
+/* Unique benefit card design with hexagonal accents */
+.bliss-benefit-card {
+    position: relative;
+    background-color: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.07);
+    transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1),
+                box-shadow 0.5s ease;
+    overflow: hidden;
+}
+
+/* Unique hexagonal accent */
+.bliss-benefit-card::before {
+    content: "";
+    position: absolute;
+    width: 80px;
+    height: 80px;
+    background-color: rgba(255, 215, 0, 0.05);
+    top: -40px;
+    right: -40px;
+    transform: rotate(45deg);
+    transition: background-color 0.5s ease;
+}
+
+.bliss-benefit-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.1);
+}
+
+.bliss-benefit-card:hover::before {
+    background-color: rgba(255, 215, 0, 0.1);
+}
+
+/* Unique check icon style */
+.bliss-benefit-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background-color: rgba(106, 56, 5, 0.05);
+    margin-bottom: 20px;
+    position: relative;
+    color: #a05728;
+    transition: all 0.3s ease;
+}
+
+.bliss-benefit-icon i {
+    font-size: 1.2rem;
+    transition: transform 0.3s ease;
+}
+
+.bliss-benefit-card:hover .bliss-benefit-icon {
+    background-color: rgba(106, 56, 5, 0.1);
+    transform: rotate(-10deg);
+}
+
+.bliss-benefit-card:hover .bliss-benefit-icon i {
+    transform: scale(1.2);
+}
+
+.bliss-benefit-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #161b40;
+    margin-bottom: 15px;
+    position: relative;
+    display: inline-block;
+}
+
+/* Unique underline style */
+.bliss-benefit-title::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -5px;
+    width: 50px;
+    height: 2px;
+    background: linear-gradient(to right, #a05728, transparent);
+    transition: width 0.3s ease;
+}
+
+.bliss-benefit-card:hover .bliss-benefit-title::after {
+    width: 100%;
+}
+
+.bliss-benefit-description {
+    font-size: 1rem;
+    line-height: 1.7;
+    color: #4c6085;
+}
+
+/* Card position variety */
+.bliss-benefit-offset-up {
+    transform: translateY(-20px);
+}
+
+.bliss-benefit-offset-down {
+    transform: translateY(20px);
+}
+
+/* Benefit card hover state corrections */
+.bliss-benefit-offset-up:hover {
+    transform: translateY(-30px);
+}
+
+.bliss-benefit-offset-down:hover {
+    transform: translateY(10px);
+}
+
+/* Unique floating orb decorations */
+.bliss-benefits-orb {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.3;
+    filter: blur(20px);
+}
+
+.bliss-orb-1 {
+    width: 150px;
+    height: 150px;
+    top: 10%;
+    left: 5%;
+    background: radial-gradient(circle, rgba(160, 87, 40, 0.6) 0%, rgba(160, 87, 40, 0) 70%);
+    animation: bliss_benefits_float_1 20s infinite ease-in-out;
+}
+
+.bliss-orb-2 {
+    width: 200px;
+    height: 200px;
+    bottom: 15%;
+    right: 8%;
+    background: radial-gradient(circle, rgba(255, 215, 0, 0.4) 0%, rgba(255, 215, 0, 0) 70%);
+    animation: bliss_benefits_float_2 25s infinite ease-in-out;
+}
+
+.bliss-orb-3 {
+    width: 100px;
+    height: 100px;
+    bottom: 30%;
+    left: 15%;
+    background: radial-gradient(circle, rgb(255, 255, 255, 0.9) 0%, rgba(76, 96, 133, 0) 70%);
+    animation: bliss_benefits_float_3 15s infinite ease-in-out;
+}
+
+@keyframes bliss_benefits_float_1 {
+    0%, 100% {
+        transform: translate(0, 0);
+    }
+    50% {
+        transform: translate(30px, -30px);
+    }
+}
+
+@keyframes bliss_benefits_float_2 {
+    0%, 100% {
+        transform: translate(0, 0);
+    }
+    50% {
+        transform: translate(-50px, 50px);
+    }
+}
+
+@keyframes bliss_benefits_float_3 {
+    0%, 100% {
+        transform: translate(0, 0);
+    }
+    50% {
+        transform: translate(20px, 20px);
+    }
+}
+
+/* Unique highlight badges on cards */
+.bliss-benefit-badge {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    padding: 5px 10px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-radius: 20px;
+    z-index: 2;
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.bliss-badge-convenience {
+    background-color: rgba(160, 87, 40, 0.1);
+    color: #a05728;
+}
+
+.bliss-badge-premium {
+    background-color: rgba(255, 215, 0, 0.1);
+    color: #d4af37;
+}
+
+.bliss-badge-flexibility {
+    background-color: rgba(76, 96, 133, 0.1);
+    color: #4c6085;
+}
+
+.bliss-badge-events {
+    background-color: rgba(102, 187, 106, 0.1);
+    color: #4caf50;
+}
+
+.bliss-badge-luxury {
+    background-color: rgba(212, 175, 55, 0.1);
+    color: #d4af37;
+}
+
+.bliss-badge-setup {
+    background-color: rgba(229, 115, 115, 0.1);
+    color: #e57373;
+}
+
+.bliss-benefit-card:hover .bliss-benefit-badge {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Responsive styles */
+@media screen and (max-width: 1200px) {
+    .bliss-benefits-container {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .bliss-benefits-image {
+        width: 100%;
+        order: -1;
+        margin-bottom: 40px;
+    }
+
+    .bliss-benefits-title::before,
+    .bliss-benefits-title::after {
+        display: none;
+    }
+}
+
+@media screen and (max-width: 992px) {
+    .bliss-benefits-section {
+        padding: 120px 0 140px;
+    }
+
+    .bliss-benefits-title {
+        font-size: 3rem;
+    }
+
+    .bliss-benefits-image {
+        max-width: 70%;
+    }
+
+    .bliss-benefits-left,
+    .bliss-benefits-right {
+        flex: 0 0 100%;
+    }
+
+    .bliss-benefit-offset-up,
+    .bliss-benefit-offset-down {
+        transform: translateY(0);
+    }
+
+    .bliss-benefit-offset-up:hover,
+    .bliss-benefit-offset-down:hover {
+        transform: translateY(-10px);
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .bliss-benefits-section {
+        padding: 100px 0 120px;
+    }
+
+    .bliss-benefits-title {
+        font-size: 2.5rem;
+    }
+
+    .bliss-benefits-image {
+        max-width: 100%;
+    }
+}
+
+@media screen and (max-width: 576px) {
+    .bliss-benefits-section {
+        padding: 80px 0 100px;
+    }
+
+    .bliss-benefits-title {
+        font-size: 2.2rem;
+    }
+}
+
+/* Unique feature - highlight interaction on image */
+.bliss-benefits-highlight {
+    position: absolute;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 215, 0, 0.3) 0%, rgba(255, 215, 0, 0) 70%);
+    pointer-events: none;
+    transition: width 0.3s ease, height 0.3s ease, opacity 0.3s ease;
+    opacity: 0;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+}
+
+/* Unique card movement on hover - like a card deck */
+.bliss-benefits-left .bliss-benefit-card:hover ~ .bliss-benefit-card {
+    transform: translateY(10px);
+}
+
+.bliss-benefits-right .bliss-benefit-card:hover ~ .bliss-benefit-card {
+    transform: translateY(10px);
+}
+
+
+
+/* BLISS SERENITY GALLERY SECTION - UNIQUE DESIGN */
+.bliss-serenity-section {
+    position: relative;
+    padding: 140px 0 160px;
+    height: max-content;
+    overflow: hidden;
+    background-color: var(--bliss-cream, #f8f1dc);
+}
+
+/* Unique background effect - circular grain pattern */
+.bliss-serenity-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url("data:image/svg+xml,%3Csvg width='300' height='300' viewBox='0 0 300 300' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3Cfilter id='grain' x='-50%25' y='-50%25' width='200%25' height='200%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 0.5 0'/%3E%3C/filter%3E%3C/defs%3E%3Crect width='300' height='300' filter='url(%23grain)' opacity='0.05'/%3E%3C/svg%3E");
+    opacity: 0.5;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Decorative arched borders that frame the section */
+.bliss-serenity-arch {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 100px;
+    background-color: var(--bliss-cream, #f8f1dc);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.bliss-serenity-arch-top {
+    top: -50px;
+    border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+    box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.05);
+}
+
+.bliss-serenity-arch-bottom {
+    bottom: -50px;
+    border-radius: 0 0 50% 50% / 0 0 100% 100%;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+}
+
+/* Header with elegant styling */
+.bliss-serenity-header {
+    position: relative;
+    text-align: center;
+    margin-bottom: 70px;
+    z-index: 2;
+}
+
+.bliss-serenity-caption {
+    display: inline-block;
+    font-size: 0.95rem;
+    font-style: italic;
+    color: #a05728;
+    margin-bottom: 15px;
+    position: relative;
+    letter-spacing: 1px;
+}
+
+.bliss-serenity-caption::before,
+.bliss-serenity-caption::after {
+    content: "•";
+    position: relative;
+    margin: 0 8px;
+    font-size: 1.2rem;
+    opacity: 0.6;
+    vertical-align: middle;
+}
+
+.bliss-serenity-title {
+    font-size: 3.2rem;
+    font-weight: 800;
+    color: #161b40;
+    margin-bottom: 30px;
+    position: relative;
+    display: inline-block;
+}
+
+/* Custom hand-drawn style underline */
+.bliss-serenity-title::after {
+    content: "";
+    position: absolute;
+    left: 5%;
+    bottom: -10px;
+    width: 90%;
+    height: 12px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 6'%3E%3Cpath d='M0,3 C10,1 30,5 50,3 C70,1 90,5 100,3' fill='none' stroke='%23a05728' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-size: 100% auto;
+    opacity: 0.3;
+}
+
+.bliss-serenity-description {
+    max-width: 800px;
+    margin: 0 auto;
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: #4c6085;
+}
+
+.bliss-serenity-instagram {
+    display: inline-block;
+    margin-top: 15px;
+    color: #a05728;
+    font-weight: 500;
+    text-decoration: none;
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+.bliss-serenity-instagram:hover {
+    color: #d4af37;
+}
+
+.bliss-serenity-instagram i {
+    margin-right: 5px;
+    transition: transform 0.3s ease;
+}
+
+.bliss-serenity-instagram:hover i {
+    transform: scale(1.2);
+}
+
+/* Unique masonry gallery layout */
+.bliss-serenity-gallery {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    grid-template-rows: repeat(12, 5vw);
+    grid-gap: 15px;
+    margin-top: 60px;
+    z-index: 2;
+}
+
+/* Unique gallery item placement */
+.bliss-gallery-item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 10px;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+    transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+                box-shadow 0.5s ease;
+    cursor: pointer;
+}
+
+.bliss-gallery-item-1 {
+    grid-column: 1 / span 6;
+    grid-row: 1 / span 6;
+}
+
+.bliss-gallery-item-2 {
+    grid-column: 7 / span 6;
+    grid-row: 1 / span 6;
+}
+
+.bliss-gallery-item-3 {
+    grid-column: 1 / span 6;
+    grid-row: 7 / span 6;
+}
+
+.bliss-gallery-item-4 {
+    grid-column: 7 / span 6;
+    grid-row: 7 / span 6;
+}
+
+/* Image styling */
+.bliss-gallery-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+/* Unique hover effects with 3D elements */
+.bliss-gallery-item:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+    z-index: 3;
+}
+
+.bliss-gallery-item:hover .bliss-gallery-image {
+    transform: scale(1.05);
+}
+
+/* Unique corner accents */
+.bliss-gallery-corner {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    z-index: 2;
+    transition: all 0.3s ease;
+    opacity: 0;
+}
+
+.bliss-gallery-corner-tl {
+    top: 15px;
+    left: 15px;
+    border-right: none;
+    border-bottom: none;
+}
+
+.bliss-gallery-corner-tr {
+    top: 15px;
+    right: 15px;
+    border-left: none;
+    border-bottom: none;
+}
+
+.bliss-gallery-corner-bl {
+    bottom: 15px;
+    left: 15px;
+    border-right: none;
+    border-top: none;
+}
+
+.bliss-gallery-corner-br {
+    bottom: 15px;
+    right: 15px;
+    border-left: none;
+    border-top: none;
+}
+
+.bliss-gallery-item:hover .bliss-gallery-corner {
+    opacity: 1;
+    width: 25px;
+    height: 25px;
+}
+
+/* Unique overlay with feature highlight */
+.bliss-gallery-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to top, rgba(22, 27, 64, 0.7) 0%, rgba(22, 27, 64, 0) 50%);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 20px;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.bliss-gallery-item:hover .bliss-gallery-overlay {
+    opacity: 1;
+}
+
+.bliss-gallery-feature {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 10px;
+    position: relative;
+    transform: translateY(20px);
+    opacity: 0;
+    transition: transform 0.4s ease 0.1s, opacity 0.4s ease 0.1s;
+}
+
+.bliss-gallery-item:hover .bliss-gallery-feature {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+/* Custom polaroid effect for gallery */
+.bliss-gallery-polaroid {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: white;
+    padding: 15px 15px 40px;
+    width: 70%;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    opacity: 0;
+}
+
+.bliss-gallery-polaroid-title {
+    position: absolute;
+    bottom: 15px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    font-size: 0.9rem;
+    font-family: 'Caveat', cursive;
+    color: #161b40;
+}
+
+.bliss-gallery-item:hover .bliss-gallery-polaroid {
+    transform: translateX(-50%) translateY(10px) rotate(-3deg);
+    opacity: 1;
+}
+
+/* Unique caption element */
+.bliss-gallery-caption {
+    position: absolute;
+    top: 0;
+    left: 0;
+    background-color: rgb(254, 247, 210, 0.1);
+    backdrop-filter: blur(5px);
+    border-bottom-right-radius: 10px;
+    padding: 8px 15px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #d4af37;
+    z-index: 3;
+    transform: translateY(-100px);
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.bliss-gallery-item:hover .bliss-gallery-caption {
+    transform: translateY(0);
+}
+
+/* Decorative elements unique to serenity section */
+.bliss-serenity-decoration {
+    position: absolute;
+    background-repeat: no-repeat;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.2;
+}
+
+.bliss-serenity-deco-1 {
+    top: 10%;
+    left: 2%;
+    width: 100px;
+    height: 100px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50,0 C77.6,0 100,22.4 100,50 C100,77.6 77.6,100 50,100 C22.4,100 0,77.6 0,50 C0,22.4 22.4,0 50,0 Z M50,20 C33.4,20 20,33.4 20,50 C20,66.6 33.4,80 50,80 C66.6,80 80,66.6 80,50 C80,33.4 66.6,20 50,20 Z' fill='%23a05728'/%3E%3C/svg%3E");
+}
+
+.bliss-serenity-deco-2 {
+    bottom: 15%;
+    right: 5%;
+    width: 120px;
+    height: 120px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M10,0 L90,0 L100,10 L100,90 L90,100 L10,100 L0,90 L0,10 Z M20,20 L20,80 L80,80 L80,20 Z' fill='%23a05728'/%3E%3C/svg%3E");
+}
+
+/* Fullscreen gallery view */
+.bliss-gallery-fullscreen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+
+.bliss-gallery-fullscreen.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.bliss-fullscreen-image {
+    max-width: 90%;
+    max-height: 90%;
+    border-radius: 5px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+}
+
+.bliss-fullscreen-close {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.bliss-fullscreen-close:hover {
+    background-color: rgba(255, 255, 255, 0.3);
+}
+
+.bliss-fullscreen-close i {
+    color: white;
+    font-size: 1.2rem;
+}
+
+/* Unique bottom CTA section */
+.bliss-serenity-cta {
+    position: relative;
+    margin-top: 120px;
+    background-color: rgba(22, 27, 64, 0.05);
+    border-radius: 20px;
+    padding: 60px 40px;
+    text-align: center;
+    z-index: 2;
+}
+
+.bliss-serenity-cta-title {
+    font-size: 2.4rem;
+    font-weight: 800;
+    color: #161b40;
+    margin-bottom: 20px;
+}
+
+.bliss-serenity-cta-description {
+    font-size: 1.1rem;
+    color: #4c6085;
+    max-width: 800px;
+    margin: 0 auto 30px;
+}
+
+.bliss-serenity-cta-button {
+    display: inline-block;
+    padding: 16px 40px;
+    background: linear-gradient(45deg, #a05728, #d4af37);
+    color: white;
+    font-size: 1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-radius: 50px;
+    text-decoration: none;
+    box-shadow: 0 10px 30px rgba(160, 87, 40, 0.3);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.bliss-serenity-cta-button::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, 
+        rgba(255, 255, 255, 0) 0%, 
+        rgba(255, 255, 255, 0.2) 50%, 
+        rgba(255, 255, 255, 0) 100%
+    );
+    transition: left 0.7s ease;
+}
+
+.bliss-serenity-cta-button:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(160, 87, 40, 0.4);
+}
+
+.bliss-serenity-cta-button:hover::before {
+    left: 100%;
+}
+
+/* Responsive design */
+@media screen and (max-width: 1200px) {
+    .bliss-serenity-section {
+        padding: 120px 0 140px;
+    }
+
+    .bliss-serenity-title {
+        font-size: 2.8rem;
+    }
+}
+
+@media screen and (max-width: 992px) {
+    .bliss-serenity-gallery {
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: repeat(2, 300px);
+    }
+
+    .bliss-gallery-item-1,
+    .bliss-gallery-item-2,
+    .bliss-gallery-item-3,
+    .bliss-gallery-item-4 {
+        grid-column: auto;
+        grid-row: auto;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .bliss-serenity-section {
+        padding: 100px 0 120px;
+    }
+
+    .bliss-serenity-title {
+        font-size: 2.4rem;
+    }
+
+    .bliss-serenity-gallery {
+        grid-template-columns: 1fr;
+        grid-template-rows: repeat(4, 300px);
+        grid-gap: 20px;
+    }
+
+    .bliss-serenity-cta {
+        padding: 40px 30px;
+    }
+
+    .bliss-serenity-cta-title {
+        font-size: 2rem;
+    }
+}
+
+@media screen and (max-width: 576px) {
+    .bliss-serenity-section {
+        padding: 80px 0 100px;
+    }
+
+    .bliss-serenity-title {
+        font-size: 2rem;
+    }
+
+    .bliss-serenity-cta-title {
+        font-size: 1.8rem;
+    }
+}
+
+/* Gallery navigation arrows */
+.bliss-gallery-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 50px;
+    height: 50px;
+    background-color: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(5px);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 1001;
+    opacity: 0.7;
+    transition: opacity 0.3s ease, background-color 0.3s ease;
+}
+
+.bliss-gallery-arrow:hover {
+    opacity: 1;
+    background-color: rgba(255, 255, 255, 0.3);
+}
+
+.bliss-gallery-prev {
+    left: 20px;
+}
+
+.bliss-gallery-next {
+    right: 20px;
+}
+
+.bliss-gallery-arrow i {
+    color: white;
+    font-size: 1.4rem;
+}
+
+/* Image loading animation */
+.bliss-gallery-loading {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 50px;
+    height: 50px;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    border-top-color: white;
+    animation: bliss_gallery_spin 1s infinite linear;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+@keyframes bliss_gallery_spin {
+    to {
+        transform: translate(-50%, -50%) rotate(360deg);
+    }
+}
